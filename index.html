@@ -1,10 +1,291 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>Il mio sito web</title>
-  </head>
-  <iframe src="https://www.google.com/maps/d/u/0/embed?mid=10kljWbtzIxoczG62iWSDaSmbdMYK3Bk&ehbc=2E312F" width: 100%; max-width: 800px; margin: 0 auto;></iframe>
-    <h1>Benvenuto sul mio sito web!</h1>
-    <p>Creato con GitHub Pages.</p>
-  </body>
-</html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comunità ad Alta Quota — Piscacca</title>
+  <style>
+    /* 1. VARIABILI E BASE MOBILE-FIRST */
+    :root {
+      --bg-page: #f4f6f3;
+      --bg-card: #ffffff;
+      --bg-accent-soft: #e8efe9;
+      --text-main: #1f2922;
+      --text-muted: #4f5d53;
+      --primary: #2d5a3c;
+      --primary-dark: #1f402a;
+      --border-light: #dce4de;
+      --radius: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    img, iframe {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: var(--primary);
+    }
+
+    /* 2. HEADER E NAVIGAZIONE COMPATTA DA TELEFONO */
+    .site-header {
+      background: linear-gradient(160deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #ffffff;
+      padding: 2rem 1.25rem 2.25rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .header-inner {
+      padding: 0;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .site-title {
+      margin: 0 0 0.65rem;
+      font-size: 1.85rem;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .site-subtitle {
+      margin: 0 0 1.25rem;
+      font-size: 1.02rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .quick-nav a {
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.5rem 0.85rem;
+      border-radius: 999px;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .quick-nav a:hover,
+    .quick-nav a:focus {
+      background: #ffffff;
+      color: var(--primary-dark);
+    }
+
+    /* 3. SEZIONI PRINCIPALI */
+    main {
+      padding: 1.5rem 0 2.5rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.25rem;
+      margin-bottom: 1.35rem;
+      box-shadow: 0 2px 10px rgba(20, 35, 25, 0.04);
+    }
+
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.4rem;
+      line-height: 1.28;
+      color: var(--primary-dark);
+    }
+
+    h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.12rem;
+      line-height: 1.35;
+      color: var(--primary);
+    }
+
+    p {
+      margin: 0 0 0.9rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* SCHEDA SINTESI PERCORSO */
+    .route-summary {
+      background: var(--bg-accent-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 1rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .route-meta {
+      list-style: none;
+      margin: 0.75rem 0 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+    }
+
+    .route-meta li {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.93rem;
+    }
+
+    .route-meta strong {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    /* MAPPA RESPONSIVE MOBILE-FIRST */
+    .map-wrapper {
+      position: relative;
+      width: 100%;
+      height: 340px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      background: #e3e8e4;
+      margin-top: 0.75rem;
+    }
+
+    .map-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .map-actions {
+      margin-top: 0.85rem;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--primary);
+      background: transparent;
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      width: 100%;
+    }
+
+    .btn-outline:hover,
+    .btn-outline:focus {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* CAPITOLI DEL RACCONTO */
+    .story-header {
+      margin-bottom: 1rem;
+    }
+
+    .chapter {
+      padding: 1.1rem 0;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .chapter:first-of-type {
+      border-top: 0;
+      padding-top: 0.25rem;
+    }
+
+    .chapter-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.25rem;
+    }
+
+    .final-message {
+      background: var(--bg-accent-soft);
+      border-radius: 12px;
+      padding: 1.15rem 1rem;
+      margin-top: 1rem;
+    }
+
+    /* FOOTER */
+    .site-footer {
+      background: #1b241e;
+      color: rgba(255, 255, 255, 0.82);
+      padding: 1.5rem 1.25rem;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    /* 4. MEDIA QUERY PER TABLET E DESKTOP */
+    @media (min-width: 600px) {
+      .site-header {
+        padding: 2.75rem 1.5rem 3rem;
+      }
+
+      .site-title {
+        font-size: 2.35rem;
+      }
+
+      .site-subtitle {
+        font-size: 1.12rem;
+      }
+
+      .card {
+        padding: 1.85rem 2rem;
+        margin-bottom: 1.7
