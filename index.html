@@ -46,7 +46,7 @@
       color: var(--primary);
     }
 
-    /* 2. HEADER E NAVIGAZIONE COMPATTA DA TELEFONO */
+    /* 2. HEADER E NAVIGAZIONE COMPATTA DA TELEFONO (SENZA IMMAGINI) */
     .site-header {
       background: linear-gradient(160deg, var(--primary-dark) 0%, var(--primary) 100%);
       color: #ffffff;
@@ -119,6 +119,33 @@
     /* 3. SEZIONI PRINCIPALI */
     main {
       padding: 1.5rem 0 2.5rem;
+    }
+
+    /* LAYOUT CON IMMAGINI LATERALI SU "IL PERCORSO E LA MAPPA" */
+    .map-row {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .side-photo {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 0.5rem;
+      box-shadow: 0 2px 10px rgba(20, 35, 25, 0.04);
+    }
+
+    .side-photo img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .map-row .card {
+      margin-bottom: 0;
     }
 
     .card {
@@ -309,6 +336,38 @@
     }
 
     @media (min-width: 900px) {
+      main.container {
+        max-width: 1280px;
+      }
+
+      .map-row {
+        flex-direction: row;
+        align-items: start;
+        gap: 1.25rem;
+        margin-bottom: 1.75rem;
+      }
+
+      .side-photo {
+        flex: 0 0 210px;
+        position: sticky;
+        top: 1rem;
+      }
+
+      .side-photo img {
+        height: 240px;
+      }
+
+      .map-row .card {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      #racconto.card {
+        max-width: 820px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
       .route-meta {
         grid-template-columns: repeat(4, 1fr);
       }
@@ -334,52 +393,62 @@
   </header>
 
   <main class="container">
-    <!-- SEZIONE MAPPA E SINTESI PERCORSO -->
-    <section id="mappa" class="card" aria-labelledby="titolo-mappa">
-      <h2 id="titolo-mappa">Il percorso e la mappa</h2>
-      <p>Il sentiero n. 1 del Laceno collega Santa Maria (La Chiusa) a Piscacca (Monte Magnone). È un percorso sterrato, descritto dalla cartografia turistica locale come facile, con un tempo indicativo di circa un'ora e mezza in salita e scorci naturalistici significativi. La croce sulla vetta è il punto simbolico che conclude il cammino.</p>
+    <!-- SEZIONE MAPPA E SINTESI PERCORSO CON IMMAGINI LATERALI -->
+    <div class="map-row">
+      <aside class="side-photo" aria-label="Logo Comunità ad Alta Quota">
+        <img src="LOGO_nuovo.jpg" alt="Logo Comunità ad Alta Quota con vista su montagna e fontana">
+      </aside>
 
-      <div class="route-summary">
-        <strong>In sintesi</strong>
-        <ul class="route-meta">
-          <li>
-            <strong>Sentiero</strong>
-            N. 1 del Laceno (Monti Picentini)
-          </li>
-          <li>
-            <strong>Partenza</strong>
-            Santa Maria La Chiusa (Laceno)
-          </li>
-          <li>
-            <strong>Meta</strong>
-            Piscacca / Monte Magnone
-          </li>
-          <li>
-            <strong>Durata e difficoltà</strong>
-            ~1h 30' in salita · Facile (sterrato)
-          </li>
-        </ul>
-      </div>
+      <section id="mappa" class="card" aria-labelledby="titolo-mappa">
+        <h2 id="titolo-mappa">Il percorso e la mappa</h2>
+        <p>Il sentiero n. 1 del Laceno collega Santa Maria (La Chiusa) a Piscacca (Monte Magnone). È un percorso sterrato, descritto dalla cartografia turistica locale come facile, con un tempo indicativo di circa un'ora e mezza in salita e scorci naturalistici significativi. La croce sulla vetta è il punto simbolico che conclude il cammino.</p>
 
-      <div class="map-wrapper">
-        <iframe
-          src="https://www.google.com/maps/d/u/0/embed?mid=10kljWbtzIxoczG62iWSDaSmbdMYK3Bk&ehbc=2E312F"
-          title="Mappa del percorso verso Piscacca"
-          loading="lazy"
-          allowfullscreen>
-        </iframe>
-      </div>
+        <div class="route-summary">
+          <strong>In sintesi</strong>
+          <ul class="route-meta">
+            <li>
+              <strong>Sentiero</strong>
+              N. 1 del Laceno (Monti Picentini)
+            </li>
+            <li>
+              <strong>Partenza</strong>
+              Santa Maria La Chiusa (Laceno)
+            </li>
+            <li>
+              <strong>Meta</strong>
+              Piscacca / Monte Magnone
+            </li>
+            <li>
+              <strong>Durata e difficoltà</strong>
+              ~1h 30' in salita · Facile (sterrato)
+            </li>
+          </ul>
+        </div>
 
-      <div class="map-actions">
-        <a
-          class="btn-outline"
-          href="https://www.google.com/maps/d/u/0/viewer?mid=10kljWbtzIxoczG62iWSDaSmbdMYK3Bk"
-          target="_blank"
-          rel="noopener noreferrer">
-          Apri mappa a schermo intero
-        </a>
-      </div>
-    </section>
+        <div class="map-wrapper">
+          <iframe
+            src="https://www.google.com/maps/d/u/0/embed?mid=10kljWbtzIxoczG62iWSDaSmbdMYK3Bk&ehbc=2E312F"
+            title="Mappa del percorso verso Piscacca"
+            loading="lazy"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="map-actions">
+          <a
+            class="btn-outline"
+            href="https://www.google.com/maps/d/u/0/viewer?mid=10kljWbtzIxoczG62iWSDaSmbdMYK3Bk"
+            target="_blank"
+            rel="noopener noreferrer">
+            Apri mappa a schermo intero
+          </a>
+        </div>
+      </section>
+
+      <aside class="side-photo" aria-label="Gruppo in montagna verso la croce">
+        <img src="Gruppo in montagna con croce sulla cresta (1).png" alt="Gruppo di camminatori in montagna con la croce sulla cresta">
+      </aside>
+    </div>
 
     <!-- SEZIONE RACCONTO INTERO -->
     <section id="racconto" class="card" aria-labelledby="titolo-racconto">
@@ -485,3 +554,4 @@
   </footer>
 </body>
 </html>
+  
