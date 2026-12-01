@@ -73,6 +73,15 @@
       display: none;
     }
 
+    .header-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 0.85rem;
+    }
+
     .eyebrow {
       display: inline-block;
       font-size: 0.8rem;
@@ -82,7 +91,43 @@
       background: rgba(255, 255, 255, 0.18);
       padding: 0.35rem 0.7rem;
       border-radius: 999px;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(0, 0, 0, 0.18);
+      padding: 0.25rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 0.32rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 32px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn:hover,
+    .lang-btn:focus {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: #ffffff;
+      color: var(--primary-dark);
     }
 
     .site-title {
@@ -691,19 +736,26 @@
   <header class="site-header">
     <div class="container header-inner">
       <div class="header-content">
-        <span class="eyebrow">Comunità ad Alta Quota</span>
-        <h1 class="site-title">Piscacca – Dove il cammino incontra il cielo</h1>
-        <p class="site-subtitle">Un cammino, una montagna, una croce. E tutto ciò che portiamo dentro quando decidiamo di salire.</p>
-        <nav class="quick-nav" aria-label="Navigazione rapida">
-          <a href="#mappa">Mappa e percorso</a>
-          <a href="#racconto">Il racconto</a>
-          <a href="#messaggio-finale">Messaggio finale</a>
-          <a href="#questionario" id="nav-questionario-link">Questionario</a>
+        <div class="header-top-bar">
+          <span class="eyebrow" data-i18n="eyebrow">Comunità ad Alta Quota</span>
+          <div class="lang-switcher" role="group" data-i18n-aria-label="langGroupLabel" aria-label="Seleziona lingua">
+            <button type="button" class="lang-btn" data-lang="it" aria-pressed="true">IT</button>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+            <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+          </div>
+        </div>
+        <h1 class="site-title" data-i18n="siteTitle">Piscacca – Dove il cammino incontra il cielo</h1>
+        <p class="site-subtitle" data-i18n="siteSubtitle">Un cammino, una montagna, una croce. E tutto ciò che portiamo dentro quando decidiamo di salire.</p>
+        <nav class="quick-nav" data-i18n-aria-label="quickNavLabel" aria-label="Navigazione rapida">
+          <a href="#mappa" data-i18n="navMap">Mappa e percorso</a>
+          <a href="#racconto" data-i18n="navStory">Il racconto</a>
+          <a href="#messaggio-finale" data-i18n="navFinal">Messaggio finale</a>
+          <a href="#questionario" id="nav-questionario-link" data-i18n="navSurvey">Questionario</a>
         </nav>
       </div>
 
-      <aside class="header-qr" aria-label="QR code del sito">
-        <img src="QR code.png" alt="QR code per aprire il sito da smartphone">
+      <aside class="header-qr" data-i18n-aria-label="qrLabel" aria-label="QR code del sito">
+        <img src="QR code.png" alt="QR code per aprire il sito da smartphone" data-i18n-alt="qrAlt">
       </aside>
     </div>
   </header>
@@ -716,27 +768,27 @@
       </aside>
 
       <section id="mappa" class="card" aria-labelledby="titolo-mappa">
-        <h2 id="titolo-mappa">Il percorso e la mappa</h2>
-        <p>Il sentiero n. 1 del Laceno collega Santa Maria (La Chiusa) a Piscacca (Monte Magnone). È un percorso sterrato, descritto dalla cartografia turistica locale come facile, con un tempo indicativo di circa un'ora e mezza in salita e scorci naturalistici significativi. La croce sulla vetta è il punto simbolico che conclude il cammino.</p>
+        <h2 id="titolo-mappa" data-i18n="mapTitle">Il percorso e la mappa</h2>
+        <p data-i18n="mapDesc">Il sentiero n. 1 del Laceno collega Santa Maria (La Chiusa) a Piscacca (Monte Magnone). È un percorso sterrato, descritto dalla cartografia turistica locale come facile, con un tempo indicativo di circa un'ora e mezza in salita e scorci naturalistici significativi. La croce sulla vetta è il punto simbolico che conclude il cammino.</p>
 
         <div class="route-summary">
-          <strong>In sintesi</strong>
+          <strong data-i18n="summaryHeading">In sintesi</strong>
           <ul class="route-meta">
             <li>
-              <strong>Sentiero</strong>
-              N. 1 del Laceno (Monti Picentini)
+              <strong data-i18n="metaTrailLabel">Sentiero</strong>
+              <span data-i18n="metaTrailVal">N. 1 del Laceno (Monti Picentini)</span>
             </li>
             <li>
-              <strong>Partenza</strong>
-              Santa Maria La Chiusa (Laceno)
+              <strong data-i18n="metaStartLabel">Partenza</strong>
+              <span data-i18n="metaStartVal">Santa Maria La Chiusa (Laceno)</span>
             </li>
             <li>
-              <strong>Meta</strong>
-              Piscacca / Monte Magnone
+              <strong data-i18n="metaEndLabel">Meta</strong>
+              <span data-i18n="metaEndVal">Piscacca / Monte Magnone</span>
             </li>
             <li>
-              <strong>Durata e difficoltà</strong>
-              ~1h 30' in salita · Facile (sterrato)
+              <strong data-i18n="metaDiffLabel">Durata e difficoltà</strong>
+              <span data-i18n="metaDiffVal">~1h 30' in salita · Facile (sterrato)</span>
             </li>
           </ul>
         </div>
@@ -745,6 +797,7 @@
           <iframe
             src="https://www.google.com/maps/d/u/0/embed?mid=10kljWbtzIxoczG62iWSDaSmbdMYK3Bk&ehbc=2E312F"
             title="Mappa del percorso verso Piscacca"
+            data-i18n-title="mapIframeTitle"
             loading="lazy"
             allowfullscreen>
           </iframe>
@@ -755,7 +808,8 @@
             class="btn-outline"
             href="https://www.google.com/maps/d/u/0/viewer?mid=10kljWbtzIxoczG62iWSDaSmbdMYK3Bk"
             target="_blank"
-            rel="noopener noreferrer">
+            rel="noopener noreferrer"
+            data-i18n="openMapBtn">
             Apri mappa a schermo intero
           </a>
         </div>
@@ -769,12 +823,12 @@
     <!-- SEZIONE RACCONTO INTERO -->
     <section id="racconto" class="card" aria-labelledby="titolo-racconto">
       <div class="story-header">
-        <h2 id="titolo-racconto">Il cammino verso Piscacca</h2>
+        <h2 id="titolo-racconto" data-i18n="storyTitle">Il cammino verso Piscacca</h2>
       </div>
 
       <div class="chapter-intro-heading">
         <span class="chapter-tag">1</span>
-        <h3>Il richiamo della partenza</h3>
+        <h3 data-i18n="ch1Title">Il richiamo della partenza</h3>
       </div>
 
       <!-- CAPITOLO 1 CON FOTO ALLINEATE IN BASSO A SINISTRA E A DESTRA -->
@@ -783,7 +837,7 @@
           <img src="IMG20261121085824.jpg" alt="Cartello in legno Laceno Trekking Comune di Bagnoli Irpino Sentiero Santa Maria Monte Piscacca">
         </aside>
 
-        <article class="chapter">
+        <article class="chapter" data-i18n-html="ch1Body">
           <p>Ci sono sentieri che non cominciano quando mettiamo il primo piede a terra. Cominciano molto prima, quando nasce il desiderio di allontanarsi dal rumore, di respirare più profondamente, di ritrovare qualcosa che nella quotidianità rischiamo di smarrire.</p>
           <p>Il nostro cammino parte da Santa Maria La Chiusa, nel cuore del Laceno. Davanti a noi si apre la montagna, silenziosa, apparentemente immobile, ma pronta a raccontare a chi sa ascoltare.</p>
           <p>Non siamo qui soltanto per raggiungere una vetta. Siamo qui per attraversare un pezzo di natura, per lasciare alle spalle la fretta, per condividere passi, parole, sorrisi e magari anche qualche fatica.</p>
@@ -797,7 +851,7 @@
 
       <div class="chapter-intro-heading chapter-intro-heading--bordered">
         <span class="chapter-tag">2</span>
-        <h3>La strada della fatica e della bellezza</h3>
+        <h3 data-i18n="ch2Title">La strada della fatica e della bellezza</h3>
       </div>
 
       <!-- CAPITOLO 2 CON FOTO ALLINEATE IN BASSO A SINISTRA E A DESTRA -->
@@ -806,7 +860,7 @@
           <img src="IMG20251024163403.jpg" alt="Mucche e vitelli al pascolo sul pendio verde lungo il sentiero">
         </aside>
 
-        <article class="chapter">
+        <article class="chapter" data-i18n-html="ch2Body">
           <p>Il sentiero comincia a salire dolcemente. Il terreno racconta il passaggio di generazioni, di pastori, di viandanti, di persone che hanno attraversato queste terre senza bisogno di lasciare grandi segni, se non quelli dei propri passi.</p>
           <p>Intorno a noi, la natura cambia lentamente. I prati si alternano alla vegetazione, il vento accompagna il cammino e lo sguardo, quasi senza accorgersene, comincia ad allargarsi.</p>
           <p>Camminando, impariamo che non serve correre. La montagna non premia chi arriva prima, ma chi riesce ad apprezzare ciò che incontra lungo la strada.</p>
@@ -821,7 +875,7 @@
 
       <div class="chapter-intro-heading chapter-intro-heading--bordered">
         <span class="chapter-tag">3</span>
-        <h3>La montagna che custodisce i suoi nomi</h3>
+        <h3 data-i18n="ch3Title">La montagna che custodisce i suoi nomi</h3>
       </div>
 
       <!-- CAPITOLO 3 CON FOTO ALLINEATE IN BASSO A SINISTRA E A DESTRA -->
@@ -830,7 +884,7 @@
           <img src="IMG20251024160712.jpg" alt="Bosco con alberi dai colori autunnali sotto il cielo azzurro lungo il sentiero">
         </aside>
 
-        <article class="chapter">
+        <article class="chapter" data-i18n-html="ch3Body">
           <p>Davanti a noi si alza il Monte Magnone.</p>
           <p>Ma per chi vive queste terre, per chi le ha attraversate fin da bambino, per chi ne conosce i racconti e le tradizioni, questa montagna ha anche un altro nome: Piscacca.</p>
           <p>E i nomi dei luoghi non sono mai soltanto nomi. Sono memoria. Sono voci tramandate. Sono il modo in cui una comunità riconosce la propria terra e la sente appartenerle.</p>
@@ -846,7 +900,7 @@
 
       <div class="chapter-intro-heading chapter-intro-heading--bordered">
         <span class="chapter-tag">4</span>
-        <h3>Il silenzio che parla</h3>
+        <h3 data-i18n="ch4Title">Il silenzio che parla</h3>
       </div>
 
       <!-- CAPITOLO 4 CON FOTO ALLINEATE IN BASSO A SINISTRA E A DESTRA -->
@@ -855,7 +909,7 @@
           <img src="IMG20251024164319.jpg" alt="Sentiero sterrato coperto di foglie autunnali tra gli alberi">
         </aside>
 
-        <article class="chapter">
+        <article class="chapter" data-i18n-html="ch4Body">
           <p>Durante il cammino ci sono momenti in cui le parole non servono.</p>
           <p>Il rumore dei passi, il respiro che si fa più intenso, il vento che attraversa i prati e le foglie. Tutto sembra trovare un ritmo naturale.</p>
           <p>In quel silenzio ognuno incontra qualcosa di diverso: un pensiero lasciato in sospeso, un ricordo, una preoccupazione, una gratitudine, un desiderio.</p>
@@ -871,7 +925,7 @@
 
       <div class="chapter-intro-heading chapter-intro-heading--bordered">
         <span class="chapter-tag">5</span>
-        <h3>La croce sulla vetta</h3>
+        <h3 data-i18n="ch5Title">La croce sulla vetta</h3>
       </div>
 
       <!-- CAPITOLO 5 CON FOTO ALLINEATE IN BASSO A SINISTRA E A DESTRA -->
@@ -880,7 +934,7 @@
           <img src="WhatsApp Image 2026-12-01 at 11.05.38.jpeg" alt="Croce sulla vetta rocciosa circondata da montagne e cielo azzurro con nuvole">
         </aside>
 
-        <article class="chapter">
+        <article class="chapter" data-i18n-html="ch5Body">
           <p>E poi, finalmente, la vetta.</p>
           <p>La croce appare davanti a noi, come un segno che indica non soltanto il punto più alto del nostro percorso, ma anche il significato di tutto ciò che abbiamo attraversato per arrivare fin lì.</p>
           <p>Ci fermiamo.</p>
@@ -899,7 +953,7 @@
 
       <div class="chapter-intro-heading chapter-intro-heading--bordered">
         <span class="chapter-tag">6</span>
-        <h3>La vetta non è la fine</h3>
+        <h3 data-i18n="ch6Title">La vetta non è la fine</h3>
       </div>
 
       <!-- CAPITOLO 6 CON FOTO ALLINEATE IN BASSO A SINISTRA E A DESTRA -->
@@ -908,7 +962,7 @@
           <img src="IMG20261121102745.jpg" alt="Panorama sulle creste montuose e i versanti con rocce in primo piano">
         </aside>
 
-        <article class="chapter">
+        <article class="chapter" data-i18n-html="ch6Body">
           <p>La montagna ci ha regalato il suo panorama, ma adesso è tempo di tornare.</p>
           <p>Scendere significa riportare a valle qualcosa che abbiamo raccolto lassù. Una sensazione, un'immagine, un sorriso, una riflessione. Qualcosa che forse non sapremo spiegare subito, ma che continuerà ad accompagnarci anche quando saremo lontani da questi sentieri.</p>
           <p>Il ritorno ci ricorda che ogni esperienza, per quanto bella, non è fatta per essere trattenuta, ma per essere vissuta e portata con noi.</p>
@@ -923,7 +977,7 @@
 
       <div class="chapter-intro-heading chapter-intro-heading--bordered">
         <span class="chapter-tag">7</span>
-        <h3>Il significato del camminare insieme</h3>
+        <h3 data-i18n="ch7Title">Il significato del camminare insieme</h3>
       </div>
 
       <!-- CAPITOLO 7 CON FOTO ALLINEATE IN BASSO A SINISTRA E A DESTRA -->
@@ -932,7 +986,7 @@
           <img src="IMG20251024173617.jpg" alt="Due camminatori lungo il pendio erboso e roccioso verso la croce in cima">
         </aside>
 
-        <article class="chapter">
+        <article class="chapter" data-i18n-html="ch7Body">
           <p>Forse il vero significato di questa giornata non è racchiuso nei chilometri percorsi, né nei metri di dislivello, né nella fotografia scattata sulla cima.</p>
           <p>È nelle persone che abbiamo incontrato lungo il cammino.</p>
           <p>È in chi ci ha aspettato quando eravamo più lenti. In chi ci ha incoraggiato quando la salita si faceva sentire. In chi ha condiviso una risata, un sorso d'acqua, un pezzo di pane, una parola gentile.</p>
@@ -947,7 +1001,7 @@
 
       <!-- RIGA FINALE CON MESSAGGIO A SINISTRA E QUESTIONARIO A DESTRA -->
       <div class="final-row">
-        <div id="messaggio-finale" class="final-message">
+        <div id="messaggio-finale" class="final-message" data-i18n-html="finalBody">
           <h3>Il messaggio finale – La montagna dentro di noi</h3>
           <p>Siamo partiti da Santa Maria La Chiusa, abbiamo attraversato il sentiero e siamo saliti verso Piscacca, la montagna che gli abitanti chiamano con il suo nome più antico, più familiare, più loro.</p>
           <p>Abbiamo lasciato alle spalle la pianura, il rumore, la fretta. Abbiamo camminato, faticato, respirato.</p>
@@ -961,9 +1015,9 @@
         </div>
 
         <aside id="questionario" class="survey-box" aria-labelledby="titolo-questionario">
-          <h3 id="titolo-questionario">Questionario di Valutazione: Sito Mappe Sentieri Montani</h3>
-          <p>Grazie per aver visitato il nostro sito! Il tuo feedback è prezioso per aiutarci a migliorare la tua esperienza e la sicurezza delle tue escursioni.</p>
-          <p class="survey-meta-note">Questo questionario richiederà meno di 3 minuti.</p>
+          <h3 id="titolo-questionario" data-i18n="surveyTitle">Questionario di Valutazione: Sito Mappe Sentieri Montani</h3>
+          <p data-i18n="surveyIntro">Grazie per aver visitato il nostro sito! Il tuo feedback è prezioso per aiutarci a migliorare la tua esperienza e la sicurezza delle tue escursioni.</p>
+          <p class="survey-meta-note" data-i18n="surveyTime">Questo questionario richiederà meno di 3 minuti.</p>
 
           <button
             type="button"
@@ -978,40 +1032,40 @@
             <form id="piscacca-survey-form">
               <!-- 1. PROFILO DELL'UTENTE E FREQUENZA -->
               <div class="survey-section">
-                <h4 class="survey-section-title">1. Profilo dell'Utente e Frequenza</h4>
+                <h4 class="survey-section-title" data-i18n="s1Title">1. Profilo dell'Utente e Frequenza</h4>
 
                 <div class="survey-question">
-                  <span class="survey-q-label">Con quale frequenza pratichi escursionismo/trekking?</span>
+                  <span class="survey-q-label" data-i18n="qFreq">Con quale frequenza pratichi escursionismo/trekking?</span>
                   <div class="survey-options">
                     <label class="survey-option">
                       <input type="radio" name="frequenza" value="Saltuariamente (poche volte all'anno)">
-                      <span>Saltuariamente (poche volte all'anno)</span>
+                      <span data-i18n="qFreqO1">Saltuariamente (poche volte all'anno)</span>
                     </label>
                     <label class="survey-option">
                       <input type="radio" name="frequenza" value="Regolarmente (1-2 volte al mese)">
-                      <span>Regolarmente (1-2 volte al mese)</span>
+                      <span data-i18n="qFreqO2">Regolarmente (1-2 volte al mese)</span>
                     </label>
                     <label class="survey-option">
                       <input type="radio" name="frequenza" value="Molto spesso (tutti i fine settimana o più)">
-                      <span>Molto spesso (tutti i fine settimana o più)</span>
+                      <span data-i18n="qFreqO3">Molto spesso (tutti i fine settimana o più)</span>
                     </label>
                   </div>
                 </div>
 
                 <div class="survey-question">
-                  <span class="survey-q-label">Come valuti il tuo livello di esperienza in montagna?</span>
+                  <span class="survey-q-label" data-i18n="qExp">Come valuti il tuo livello di esperienza in montagna?</span>
                   <div class="survey-options">
                     <label class="survey-option">
                       <input type="radio" name="esperienza" value="Principiante">
-                      <span>Principiante</span>
+                      <span data-i18n="qExpO1">Principiante</span>
                     </label>
                     <label class="survey-option">
                       <input type="radio" name="esperienza" value="Intermedio">
-                      <span>Intermedio</span>
+                      <span data-i18n="qExpO2">Intermedio</span>
                     </label>
                     <label class="survey-option">
                       <input type="radio" name="esperienza" value="Esperto / Professionista">
-                      <span>Esperto / Professionista</span>
+                      <span data-i18n="qExpO3">Esperto / Professionista</span>
                     </label>
                   </div>
                 </div>
@@ -1019,11 +1073,11 @@
 
               <!-- 2. FACILITÀ D'USO DEL SITO (USABILITÀ) -->
               <div class="survey-section">
-                <h4 class="survey-section-title">2. Facilità d'Uso del Sito (Usabilità)</h4>
+                <h4 class="survey-section-title" data-i18n="s2Title">2. Facilità d'Uso del Sito (Usabilità)</h4>
 
                 <div class="survey-question">
-                  <span class="survey-q-label">Come hai trovato la navigazione generale sul sito? (Scala da 1 a 5)</span>
-                  <div class="survey-scale-legend">1 = Per niente chiara · 2 = Poco chiara · 3 = Chiara · 4 = Abbastanza chiara · 5 = Chiarissima</div>
+                  <span class="survey-q-label" data-i18n="qNav">Come hai trovato la navigazione generale sul sito? (Scala da 1 a 5)</span>
+                  <div class="survey-scale-legend" data-i18n="legend15Clear">1 = Per niente chiara · 2 = Poco chiara · 3 = Chiara · 4 = Abbastanza chiara · 5 = Chiarissima</div>
                   <div class="survey-scale-row">
                     <label class="survey-scale-pill"><input type="radio" name="navigazione_scala" value="1"><span>1</span></label>
                     <label class="survey-scale-pill"><input type="radio" name="navigazione_scala" value="2"><span>2</span></label>
@@ -1034,19 +1088,19 @@
                 </div>
 
                 <div class="survey-question">
-                  <span class="survey-q-label">Il sito si carica velocemente ed è facile da usare da smartphone?</span>
+                  <span class="survey-q-label" data-i18n="qMobile">Il sito si carica velocemente ed è facile da usare da smartphone?</span>
                   <div class="survey-options">
                     <label class="survey-option">
                       <input type="radio" name="mobile_usabilita" value="Sì, perfettamente">
-                      <span>Sì, perfettamente</span>
+                      <span data-i18n="qMobileO1">Sì, perfettamente</span>
                     </label>
                     <label class="survey-option">
                       <input type="radio" name="mobile_usabilita" value="Abbastanza, ma riscontro qualche rallentamento">
-                      <span>Abbastanza, ma riscontro qualche rallentamento</span>
+                      <span data-i18n="qMobileO2">Abbastanza, ma riscontro qualche rallentamento</span>
                     </label>
                     <label class="survey-option">
                       <input type="radio" name="mobile_usabilita" value="No, è difficile da usare da mobile">
-                      <span>No, è difficile da usare da mobile</span>
+                      <span data-i18n="qMobileO3">No, è difficile da usare da mobile</span>
                     </label>
                   </div>
                 </div>
@@ -1054,11 +1108,11 @@
 
               <!-- 3. VALUTAZIONE DELLA MAPPA E DELLE INFORMAZIONI -->
               <div class="survey-section">
-                <h4 class="survey-section-title">3. Valutazione della Mappa e delle Informazioni</h4>
+                <h4 class="survey-section-title" data-i18n="s3Title">3. Valutazione della Mappa e delle Informazioni</h4>
 
                 <div class="survey-question">
-                  <span class="survey-q-label">La mappa dei sentieri è chiara e facile da leggere? (Scala da 1 a 5)</span>
-                  <div class="survey-scale-legend">1 = Per niente chiara · 2 = Poco chiara · 3 = Chiara · 4 = Abbastanza chiara · 5 = Chiarissima</div>
+                  <span class="survey-q-label" data-i18n="qMapClear">La mappa dei sentieri è chiara e facile da leggere? (Scala da 1 a 5)</span>
+                  <div class="survey-scale-legend" data-i18n="legend15Clear">1 = Per niente chiara · 2 = Poco chiara · 3 = Chiara · 4 = Abbastanza chiara · 5 = Chiarissima</div>
                   <div class="survey-scale-row">
                     <label class="survey-scale-pill"><input type="radio" name="mappa_chiarezza_scala" value="1"><span>1</span></label>
                     <label class="survey-scale-pill"><input type="radio" name="mappa_chiarezza_scala" value="2"><span>2</span></label>
@@ -1069,45 +1123,45 @@
                 </div>
 
                 <div class="survey-question">
-                  <span class="survey-q-label">Quali informazioni ritieni più utili tra quelle presenti? (Scelta multipla)</span>
+                  <span class="survey-q-label" data-i18n="qInfoUseful">Quali informazioni ritieni più utili tra quelle presenti? (Scelta multipla)</span>
                   <div class="survey-options">
                     <label class="survey-option">
                       <input type="checkbox" name="info_utili" value="Tracciato GPS / Dislivello / Lunghezza">
-                      <span>Tracciato GPS / Dislivello / Lunghezza</span>
+                      <span data-i18n="qInfoO1">Tracciato GPS / Dislivello / Lunghezza</span>
                     </label>
                     <label class="survey-option">
                       <input type="checkbox" name="info_utili" value="Grado di difficoltà del sentiero (E, EE, EEA)">
-                      <span>Grado di difficoltà del sentiero (E, EE, EEA)</span>
+                      <span data-i18n="qInfoO2">Grado di difficoltà del sentiero (E, EE, EEA)</span>
                     </label>
                     <label class="survey-option">
                       <input type="checkbox" name="info_utili" value="Punti di interesse (rifugi, sorgenti, bivacchi)">
-                      <span>Punti di interesse (rifugi, sorgenti, bivacchi)</span>
+                      <span data-i18n="qInfoO3">Punti di interesse (rifugi, sorgenti, bivacchi)</span>
                     </label>
                     <label class="survey-option">
                       <input type="checkbox" name="info_utili" value="Stato del sentiero in tempo reale (es. frane, neve, chiusure)">
-                      <span>Stato del sentiero in tempo reale (es. frane, neve, chiusure)</span>
+                      <span data-i18n="qInfoO4">Stato del sentiero in tempo reale (es. frane, neve, chiusure)</span>
                     </label>
                     <label class="survey-option">
                       <input type="checkbox" name="info_utili" value="Foto e recensioni degli altri utenti">
-                      <span>Foto e recensioni degli altri utenti</span>
+                      <span data-i18n="qInfoO5">Foto e recensioni degli altri utenti</span>
                     </label>
                   </div>
                 </div>
 
                 <div class="survey-question">
-                  <span class="survey-q-label">Hai trovato tutte le informazioni che cercavi per pianificare la tua escursione?</span>
+                  <span class="survey-q-label" data-i18n="qPlan">Hai trovato tutte le informazioni che cercavi per pianificare la tua escursione?</span>
                   <div class="survey-options">
                     <label class="survey-option">
                       <input type="radio" name="info_pianificazione" value="Sì, tutto quello che mi serviva">
-                      <span>Sì, tutto quello che mi serviva</span>
+                      <span data-i18n="qPlanO1">Sì, tutto quello che mi serviva</span>
                     </label>
                     <label class="survey-option">
                       <input type="radio" name="info_pianificazione" value="Parzialmente (specificare cosa mancava nei commenti finali)">
-                      <span>Parzialmente (specificare cosa mancava nei commenti finali)</span>
+                      <span data-i18n="qPlanO2">Parzialmente (specificare cosa mancava nei commenti finali)</span>
                     </label>
                     <label class="survey-option">
                       <input type="radio" name="info_pianificazione" value="No, ho dovuto cercare altrove">
-                      <span>No, ho dovuto cercare altrove</span>
+                      <span data-i18n="qPlanO3">No, ho dovuto cercare altrove</span>
                     </label>
                   </div>
                 </div>
@@ -1115,29 +1169,29 @@
 
               <!-- 4. FUNZIONALITÀ TECNICHE -->
               <div class="survey-section">
-                <h4 class="survey-section-title">4. Funzionalità Tecniche</h4>
+                <h4 class="survey-section-title" data-i18n="s4Title">4. Funzionalità Tecniche</h4>
 
                 <div class="survey-question">
-                  <span class="survey-q-label">Hai utilizzato o intendi utilizzare la funzione di download delle tracce GPX/KML?</span>
+                  <span class="survey-q-label" data-i18n="qGpx">Hai utilizzato o intendi utilizzare la funzione di download delle tracce GPX/KML?</span>
                   <div class="survey-options">
                     <label class="survey-option">
                       <input type="radio" name="tracce_gpx" value="Sì, l'ho trovata molto utile">
-                      <span>Sì, l'ho trovata molto utile</span>
+                      <span data-i18n="qGpxO1">Sì, l'ho trovata molto utile</span>
                     </label>
                     <label class="survey-option">
                       <input type="radio" name="tracce_gpx" value="No, non mi serve / non so come usarla">
-                      <span>No, non mi serve / non so come usarla</span>
+                      <span data-i18n="qGpxO2">No, non mi serve / non so come usarla</span>
                     </label>
                     <label class="survey-option">
                       <input type="radio" name="tracce_gpx" value="Ho provato, ma ho riscontrato problemi tecnici">
-                      <span>Ho provato, ma ho riscontrato problemi tecnici</span>
+                      <span data-i18n="qGpxO3">Ho provato, ma ho riscontrato problemi tecnici</span>
                     </label>
                   </div>
                 </div>
 
                 <div class="survey-question">
-                  <span class="survey-q-label">Come valuti la precisione della localizzazione sulla mappa? (Scala da 1 a 5)</span>
-                  <div class="survey-scale-legend">1 = Per niente chiara · 2 = Poco chiara · 3 = Chiara · 4 = Abbastanza chiara · 5 = Chiarissima</div>
+                  <span class="survey-q-label" data-i18n="qLoc">Come valuti la precisione della localizzazione sulla mappa? (Scala da 1 a 5)</span>
+                  <div class="survey-scale-legend" data-i18n="legend15Clear">1 = Per niente chiara · 2 = Poco chiara · 3 = Chiara · 4 = Abbastanza chiara · 5 = Chiarissima</div>
                   <div class="survey-scale-row">
                     <label class="survey-scale-pill"><input type="radio" name="localizzazione_scala" value="1"><span>1</span></label>
                     <label class="survey-scale-pill"><input type="radio" name="localizzazione_scala" value="2"><span>2</span></label>
@@ -1150,11 +1204,11 @@
 
               <!-- 5. SODDISFAZIONE GENERALE E FUTURO -->
               <div class="survey-section">
-                <h4 class="survey-section-title">5. Soddisfazione Generale e Futuro</h4>
+                <h4 class="survey-section-title" data-i18n="s5Title">5. Soddisfazione Generale e Futuro</h4>
 
                 <div class="survey-question">
-                  <span class="survey-q-label">Nel complesso, quanto sei soddisfatto di questo sito? (Scala da 1 a 5)</span>
-                  <div class="survey-scale-legend">1 = Per nulla soddisfatto · 2 = Poco soddisfatto · 3 = Soddisfatto · 4 = Abbastanza soddisfatto · 5 = Estremamente soddisfatto</div>
+                  <span class="survey-q-label" data-i18n="qSat">Nel complesso, quanto sei soddisfatto di questo sito? (Scala da 1 a 5)</span>
+                  <div class="survey-scale-legend" data-i18n="legend15Sat">1 = Per nulla soddisfatto · 2 = Poco soddisfatto · 3 = Soddisfatto · 4 = Abbastanza soddisfatto · 5 = Estremamente soddisfatto</div>
                   <div class="survey-scale-row">
                     <label class="survey-scale-pill"><input type="radio" name="soddisfazione_scala" value="1"><span>1</span></label>
                     <label class="survey-scale-pill"><input type="radio" name="soddisfazione_scala" value="2"><span>2</span></label>
@@ -1165,32 +1219,32 @@
                 </div>
 
                 <div class="survey-question">
-                  <span class="survey-q-label">Consiglieresti questo sito a un altro appassionato di montagna?</span>
+                  <span class="survey-q-label" data-i18n="qRec">Consiglieresti questo sito a un altro appassionato di montagna?</span>
                   <div class="survey-options">
                     <label class="survey-option">
                       <input type="radio" name="consiglieresti" value="Sì, sicuramente">
-                      <span>Sì, sicuramente</span>
+                      <span data-i18n="qRecO1">Sì, sicuramente</span>
                     </label>
                     <label class="survey-option">
                       <input type="radio" name="consiglieresti" value="Forse">
-                      <span>Forse</span>
+                      <span data-i18n="qRecO2">Forse</span>
                     </label>
                     <label class="survey-option">
                       <input type="radio" name="consiglieresti" value="No">
-                      <span>No</span>
+                      <span data-i18n="qRecO3">No</span>
                     </label>
                   </div>
                 </div>
 
                 <div class="survey-question">
-                  <label for="miglioramenti-aperti" class="survey-q-label">Cosa potremmo migliorare o aggiungere per rendere il sito perfetto? (Es. meteo integrato, forum, più foto...)</label>
-                  <textarea id="miglioramenti-aperti" name="miglioramenti" placeholder="Risposta aperta..."></textarea>
+                  <label for="miglioramenti-aperti" class="survey-q-label" data-i18n="qImp">Cosa potremmo migliorare o aggiungere per rendere il sito perfetto? (Es. meteo integrato, forum, più foto...)</label>
+                  <textarea id="miglioramenti-aperti" name="miglioramenti" placeholder="Risposta aperta..." data-i18n-placeholder="qImpPh"></textarea>
                 </div>
               </div>
 
-              <p class="survey-closing-note">Grazie per aver compilato il questionario, ed averci aiutato a migliorarlo.</p>
+              <p class="survey-closing-note" data-i18n="surveyClosing">Grazie per aver compilato il questionario, ed averci aiutato a migliorarlo.</p>
 
-              <button type="submit" class="survey-submit-btn">Invia questionario</button>
+              <button type="submit" class="survey-submit-btn" data-i18n="surveySubmit">Invia questionario</button>
             </form>
 
             <div id="survey-feedback" class="survey-feedback" role="status" aria-live="polite" hidden></div>
@@ -1202,24 +1256,419 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>Comunità ad Alta Quota · Sentiero n. 1 del Laceno — Piscacca</p>
+      <p data-i18n="footerText">Comunità ad Alta Quota · Sentiero n. 1 del Laceno — Piscacca</p>
     </div>
   </footer>
 
   <script>
     (function () {
+      var translations = {
+        it: {
+          pageTitle: 'Comunità ad Alta Quota — Piscacca',
+          langGroupLabel: 'Seleziona lingua',
+          eyebrow: 'Comunità ad Alta Quota',
+          siteTitle: 'Piscacca – Dove il cammino incontra il cielo',
+          siteSubtitle: 'Un cammino, una montagna, una croce. E tutto ciò che portiamo dentro quando decidiamo di salire.',
+          quickNavLabel: 'Navigazione rapida',
+          navMap: 'Mappa e percorso',
+          navStory: 'Il racconto',
+          navFinal: 'Messaggio finale',
+          navSurvey: 'Questionario',
+          qrLabel: 'QR code del sito',
+          qrAlt: 'QR code per aprire il sito da smartphone',
+          mapTitle: 'Il percorso e la mappa',
+          mapDesc: 'Il sentiero n. 1 del Laceno collega Santa Maria (La Chiusa) a Piscacca (Monte Magnone). È un percorso sterrato, descritto dalla cartografia turistica locale come facile, con un tempo indicativo di circa un\'ora e mezza in salita e scorci naturalistici significativi. La croce sulla vetta è il punto simbolico che conclude il cammino.',
+          summaryHeading: 'In sintesi',
+          metaTrailLabel: 'Sentiero',
+          metaTrailVal: 'N. 1 del Laceno (Monti Picentini)',
+          metaStartLabel: 'Partenza',
+          metaStartVal: 'Santa Maria La Chiusa (Laceno)',
+          metaEndLabel: 'Meta',
+          metaEndVal: 'Piscacca / Monte Magnone',
+          metaDiffLabel: 'Durata e difficoltà',
+          metaDiffVal: '~1h 30\' in salita · Facile (sterrato)',
+          mapIframeTitle: 'Mappa del percorso verso Piscacca',
+          openMapBtn: 'Apri mappa a schermo intero',
+          storyTitle: 'Il cammino verso Piscacca',
+          ch1Title: 'Il richiamo della partenza',
+          ch1Body: '<p>Ci sono sentieri che non cominciano quando mettiamo il primo piede a terra. Cominciano molto prima, quando nasce il desiderio di allontanarsi dal rumore, di respirare più profondamente, di ritrovare qualcosa che nella quotidianità rischiamo di smarrire.</p><p>Il nostro cammino parte da Santa Maria La Chiusa, nel cuore del Laceno. Davanti a noi si apre la montagna, silenziosa, apparentemente immobile, ma pronta a raccontare a chi sa ascoltare.</p><p>Non siamo qui soltanto per raggiungere una vetta. Siamo qui per attraversare un pezzo di natura, per lasciare alle spalle la fretta, per condividere passi, parole, sorrisi e magari anche qualche fatica.</p><p>Perché ogni salita, in fondo, è una piccola scelta: quella di non fermarsi al punto in cui sarebbe più comodo farlo.</p>',
+          ch2Title: 'La strada della fatica e della bellezza',
+          ch2Body: '<p>Il sentiero comincia a salire dolcemente. Il terreno racconta il passaggio di generazioni, di pastori, di viandanti, di persone che hanno attraversato queste terre senza bisogno di lasciare grandi segni, se non quelli dei propri passi.</p><p>Intorno a noi, la natura cambia lentamente. I prati si alternano alla vegetazione, il vento accompagna il cammino e lo sguardo, quasi senza accorgersene, comincia ad allargarsi.</p><p>Camminando, impariamo che non serve correre. La montagna non premia chi arriva prima, ma chi riesce ad apprezzare ciò che incontra lungo la strada.</p><p>C\'è chi cammina in silenzio, chi racconta una storia, chi scherza per alleggerire la salita. E c\'è quel momento in cui ci si volta indietro e si scopre che il panorama è già cambiato, che il punto da cui siamo partiti sembra più lontano e che, senza rendercene conto, abbiamo già superato una parte delle nostre difficoltà.</p><p>La salita ci insegna una cosa semplice: non sempre bisogna guardare la cima; a volte è sufficiente concentrarsi sul prossimo passo.</p>',
+          ch3Title: 'La montagna che custodisce i suoi nomi',
+          ch3Body: '<p>Davanti a noi si alza il Monte Magnone.</p><p>Ma per chi vive queste terre, per chi le ha attraversate fin da bambino, per chi ne conosce i racconti e le tradizioni, questa montagna ha anche un altro nome: Piscacca.</p><p>E i nomi dei luoghi non sono mai soltanto nomi. Sono memoria. Sono voci tramandate. Sono il modo in cui una comunità riconosce la propria terra e la sente appartenerle.</p><p>Piscacca non è soltanto una cima da raggiungere sulla carta geografica. È un punto di riferimento, un profilo familiare, una presenza che osserva il Laceno e che sembra custodire il paesaggio dall\'alto.</p><p>Salendo verso di essa, il nostro sguardo si apre progressivamente. Il lago, i pianori, le montagne circostanti cominciano a mostrarsi in tutta la loro bellezza. La natura sembra volerci ricordare quanto siamo piccoli, ma anche quanto sia straordinario poter essere parte di tutto questo.</p><p>E forse è proprio qui che nasce il senso più profondo del camminare: non conquistare la montagna, ma imparare a sentirsi ospiti della sua grandezza.</p>',
+          ch4Title: 'Il silenzio che parla',
+          ch4Body: '<p>Durante il cammino ci sono momenti in cui le parole non servono.</p><p>Il rumore dei passi, il respiro che si fa più intenso, il vento che attraversa i prati e le foglie. Tutto sembra trovare un ritmo naturale.</p><p>In quel silenzio ognuno incontra qualcosa di diverso: un pensiero lasciato in sospeso, un ricordo, una preoccupazione, una gratitudine, un desiderio.</p><p>La montagna non ci chiede chi siamo, cosa facciamo, quanto siamo importanti o quanto abbiamo realizzato. Ci accoglie semplicemente così come siamo.</p><p>E allora il cammino diventa anche un viaggio dentro noi stessi.</p><p>Forse saliamo per vedere un panorama, ma lungo la strada scopriamo che il panorama più importante è quello che lentamente si apre dentro di noi.</p>',
+          ch5Title: 'La croce sulla vetta',
+          ch5Body: '<p>E poi, finalmente, la vetta.</p><p>La croce appare davanti a noi, come un segno che indica non soltanto il punto più alto del nostro percorso, ma anche il significato di tutto ciò che abbiamo attraversato per arrivare fin lì.</p><p>Ci fermiamo.</p><p>Il fiato torna lentamente regolare. La fatica lascia spazio alla meraviglia. Lo sguardo si perde tra le vallate, i monti, i paesi lontani. Il Laceno si mostra dall\'alto, diverso da come lo vedevamo alla partenza.</p><p>La croce, lassù, può diventare per ciascuno un simbolo diverso: fede, speranza, protezione, gratitudine, sacrificio, rinascita.</p><p>Per chi crede, può essere un momento di preghiera e di affidamento. Per chi cerca semplicemente un contatto autentico con la natura, può essere un invito a riconoscere la bellezza e la fragilità della vita.</p><p>Ma per tutti, senza distinzione, quella cima rappresenta una conquista.</p><p>Non perché abbiamo vinto contro la montagna, ma perché abbiamo scelto di affrontare il cammino. Perché abbiamo condiviso la salita. Perché, passo dopo passo, siamo arrivati fin lì.</p><p>E lassù, magari, ci accorgiamo che la gioia più grande non è essere arrivati, ma non aver camminato da soli.</p>',
+          ch6Title: 'La vetta non è la fine',
+          ch6Body: '<p>La montagna ci ha regalato il suo panorama, ma adesso è tempo di tornare.</p><p>Scendere significa riportare a valle qualcosa che abbiamo raccolto lassù. Una sensazione, un\'immagine, un sorriso, una riflessione. Qualcosa che forse non sapremo spiegare subito, ma che continuerà ad accompagnarci anche quando saremo lontani da questi sentieri.</p><p>Il ritorno ci ricorda che ogni esperienza, per quanto bella, non è fatta per essere trattenuta, ma per essere vissuta e portata con noi.</p><p>Il sentiero che prima affrontavamo con lo sguardo rivolto alla cima, adesso ci accompagna verso casa. E mentre ripercorriamo la strada, ci accorgiamo che siamo partiti in un modo e stiamo tornando in un altro.</p><p>La montagna resta lì, immobile. Noi, invece, siamo cambiati, anche solo un poco.</p>',
+          ch7Title: 'Il significato del camminare insieme',
+          ch7Body: '<p>Forse il vero significato di questa giornata non è racchiuso nei chilometri percorsi, né nei metri di dislivello, né nella fotografia scattata sulla cima.</p><p>È nelle persone che abbiamo incontrato lungo il cammino.</p><p>È in chi ci ha aspettato quando eravamo più lenti. In chi ci ha incoraggiato quando la salita si faceva sentire. In chi ha condiviso una risata, un sorso d\'acqua, un pezzo di pane, una parola gentile.</p><p>Perché in montagna si scopre che il passo di ciascuno è diverso, ma la direzione può essere la stessa.</p><p>E quando si cammina insieme, la fatica pesa meno, le gioie diventano più grandi e anche una semplice salita può trasformarsi in un ricordo destinato a durare.</p>',
+          finalBody: '<h3>Il messaggio finale – La montagna dentro di noi</h3><p>Siamo partiti da Santa Maria La Chiusa, abbiamo attraversato il sentiero e siamo saliti verso Piscacca, la montagna che gli abitanti chiamano con il suo nome più antico, più familiare, più loro.</p><p>Abbiamo lasciato alle spalle la pianura, il rumore, la fretta. Abbiamo camminato, faticato, respirato.</p><p>E lassù, davanti alla croce, abbiamo scoperto che ogni cima raggiunta è anche un punto da cui ripartire.</p><p>La montagna ci insegna che la vita non è una corsa, ma un cammino. Che non sempre possiamo scegliere la pendenza, il vento o la strada, ma possiamo scegliere con chi camminare e con quale spirito affrontare la salita.</p><p>Ci insegna che la bellezza è spesso nascosta nei passi più semplici, che il silenzio sa parlare e che la fatica, quando è condivisa, diventa più leggera.</p><p>Oggi non abbiamo soltanto raggiunto una vetta.</p><p>Oggi abbiamo camminato insieme.</p><p>E forse, tornando a valle, porteremo con noi una piccola parte di quella montagna: nei nostri pensieri, nelle nostre amicizie, nel nostro modo di guardare il mondo.</p><p>Perché le montagne si scalano con i piedi, ma le esperienze più belle si raggiungono con il cuore.</p>',
+          surveyTitle: 'Questionario di Valutazione: Sito Mappe Sentieri Montani',
+          surveyIntro: 'Grazie per aver visitato il nostro sito! Il tuo feedback è prezioso per aiutarci a migliorare la tua esperienza e la sicurezza delle tue escursioni.',
+          surveyTime: 'Questo questionario richiederà meno di 3 minuti.',
+          openSurvey: 'Apri il questionario',
+          closeSurvey: 'Chiudi il questionario',
+          s1Title: '1. Profilo dell\'Utente e Frequenza',
+          qFreq: 'Con quale frequenza pratichi escursionismo/trekking?',
+          qFreqO1: 'Saltuariamente (poche volte all\'anno)',
+          qFreqO2: 'Regolarmente (1-2 volte al mese)',
+          qFreqO3: 'Molto spesso (tutti i fine settimana o più)',
+          qExp: 'Come valuti il tuo livello di esperienza in montagna?',
+          qExpO1: 'Principiante',
+          qExpO2: 'Intermedio',
+          qExpO3: 'Esperto / Professionista',
+          s2Title: '2. Facilità d\'Uso del Sito (Usabilità)',
+          qNav: 'Come hai trovato la navigazione generale sul sito? (Scala da 1 a 5)',
+          legend15Clear: '1 = Per niente chiara · 2 = Poco chiara · 3 = Chiara · 4 = Abbastanza chiara · 5 = Chiarissima',
+          qMobile: 'Il sito si carica velocemente ed è facile da usare da smartphone?',
+          qMobileO1: 'Sì, perfettamente',
+          qMobileO2: 'Abbastanza, ma riscontro qualche rallentamento',
+          qMobileO3: 'No, è difficile da usare da mobile',
+          s3Title: '3. Valutazione della Mappa e delle Informazioni',
+          qMapClear: 'La mappa dei sentieri è chiara e facile da leggere? (Scala da 1 a 5)',
+          qInfoUseful: 'Quali informazioni ritieni più utili tra quelle presenti? (Scelta multipla)',
+          qInfoO1: 'Tracciato GPS / Dislivello / Lunghezza',
+          qInfoO2: 'Grado di difficoltà del sentiero (E, EE, EEA)',
+          qInfoO3: 'Punti di interesse (rifugi, sorgenti, bivacchi)',
+          qInfoO4: 'Stato del sentiero in tempo reale (es. frane, neve, chiusure)',
+          qInfoO5: 'Foto e recensioni degli altri utenti',
+          qPlan: 'Hai trovato tutte le informazioni che cercavi per pianificare la tua escursione?',
+          qPlanO1: 'Sì, tutto quello che mi serviva',
+          qPlanO2: 'Parzialmente (specificare cosa mancava nei commenti finali)',
+          qPlanO3: 'No, ho dovuto cercare altrove',
+          s4Title: '4. Funzionalità Tecniche',
+          qGpx: 'Hai utilizzato o intendi utilizzare la funzione di download delle tracce GPX/KML?',
+          qGpxO1: 'Sì, l\'ho trovata molto utile',
+          qGpxO2: 'No, non mi serve / non so come usarla',
+          qGpxO3: 'Ho provato, ma ho riscontrato problemi tecnici',
+          qLoc: 'Come valuti la precisione della localizzazione sulla mappa? (Scala da 1 a 5)',
+          s5Title: '5. Soddisfazione Generale e Futuro',
+          qSat: 'Nel complesso, quanto sei soddisfatto di questo sito? (Scala da 1 a 5)',
+          legend15Sat: '1 = Per nulla soddisfatto · 2 = Poco soddisfatto · 3 = Soddisfatto · 4 = Abbastanza soddisfatto · 5 = Estremamente soddisfatto',
+          qRec: 'Consiglieresti questo sito a un altro appassionato di montagna?',
+          qRecO1: 'Sì, sicuramente',
+          qRecO2: 'Forse',
+          qRecO3: 'No',
+          qImp: 'Cosa potremmo migliorare o aggiungere per rendere il sito perfetto? (Es. meteo integrato, forum, più foto...)',
+          qImpPh: 'Risposta aperta...',
+          surveyClosing: 'Grazie per aver compilato il questionario, ed averci aiutato a migliorarlo.',
+          surveySubmit: 'Invia questionario',
+          feedbackThanks: 'Grazie per aver compilato il questionario, ed averci aiutato a migliorarlo!',
+          fbFreq: 'Frequenza',
+          fbExp: 'Esperienza',
+          fbNav: 'Navigazione',
+          fbMobile: 'Smartphone',
+          fbMapClear: 'Chiarezza mappa',
+          fbInfoUseful: 'Info utili',
+          fbPlan: 'Pianificazione',
+          fbGpx: 'Tracce GPX/KML',
+          fbLoc: 'Localizzazione',
+          fbSat: 'Soddisfazione generale',
+          fbRec: 'Lo consiglieresti',
+          fbImp: 'Suggerimenti',
+          footerText: 'Comunità ad Alta Quota · Sentiero n. 1 del Laceno — Piscacca'
+        },
+        en: {
+          pageTitle: 'High-Altitude Community — Piscacca',
+          langGroupLabel: 'Select language',
+          eyebrow: 'High-Altitude Community',
+          siteTitle: 'Piscacca – Where the Trail Meets the Sky',
+          siteSubtitle: 'A walk, a mountain, a cross. And everything we carry within us when we choose to climb.',
+          quickNavLabel: 'Quick navigation',
+          navMap: 'Trail & map',
+          navStory: 'The story',
+          navFinal: 'Final message',
+          navSurvey: 'Survey',
+          qrLabel: 'Site QR code',
+          qrAlt: 'QR code to open the website on a smartphone',
+          mapTitle: 'The Trail and the Map',
+          mapDesc: 'Trail No. 1 of Laceno connects Santa Maria (La Chiusa) to Piscacca (Monte Magnone). It is an unpaved trail, described by local tourist maps as easy, with an estimated ascent time of about an hour and a half and notable scenic views. The cross on the summit is the symbolic landmark that completes the walk.',
+          summaryHeading: 'At a glance',
+          metaTrailLabel: 'Trail',
+          metaTrailVal: 'No. 1 of Laceno (Monti Picentini)',
+          metaStartLabel: 'Start',
+          metaStartVal: 'Santa Maria La Chiusa (Laceno)',
+          metaEndLabel: 'Destination',
+          metaEndVal: 'Piscacca / Monte Magnone',
+          metaDiffLabel: 'Duration & difficulty',
+          metaDiffVal: '~1h 30\' uphill · Easy (dirt trail)',
+          mapIframeTitle: 'Map of the trail to Piscacca',
+          openMapBtn: 'Open map in full screen',
+          storyTitle: 'The Walk Toward Piscacca',
+          ch1Title: 'The Call of Departure',
+          ch1Body: '<p>There are trails that do not begin when we take our first step. They begin much earlier, when the desire arises to step away from the noise, to breathe more deeply, to recover something we risk losing in everyday life.</p><p>Our walk starts from Santa Maria La Chiusa, in the heart of Laceno. Ahead of us opens the mountain—quiet, seemingly still, yet ready to speak to anyone willing to listen.</p><p>We are not here merely to reach a summit. We are here to walk through a piece of nature, to leave haste behind, to share steps, words, smiles, and perhaps a little effort too.</p><p>Because every climb, at heart, is a small choice: not to stop at the point where it would be easier to stay.</p>',
+          ch2Title: 'The Path of Effort and Beauty',
+          ch2Body: '<p>The trail begins to climb gently. The ground tells the passing of generations—shepherds, travelers, people who crossed these lands without needing to leave grand marks other than their own footsteps.</p><p>Around us, nature shifts slowly. Meadows alternate with woods, the wind accompanies our steps, and our gaze, almost without noticing, begins to widen.</p><p>As we walk, we learn there is no need to rush. The mountain does not reward whoever arrives first, but whoever takes in what they meet along the way.</p><p>Some walk in silence, some tell a story, some joke to lighten the ascent. And there comes that moment when you look back and discover the view has already changed—the starting point feels farther away and, without realizing it, you have already moved past part of your burdens.</p><p>The climb teaches us a simple truth: we do not always need to stare at the peak; sometimes focusing on the next step is enough.</p>',
+          ch3Title: 'The Mountain That Keeps Its Names',
+          ch3Body: '<p>Ahead of us rises Monte Magnone.</p><p>Yet for those who live in these lands, who have walked them since childhood, who know their stories and traditions, this mountain also has another name: Piscacca.</p><p>Names of places are never just names. They are memory. They are passed-down voices. They are the way a community recognizes its land and feels it belongs to them.</p><p>Piscacca is not just a peak on a map. It is a landmark, a familiar silhouette, a presence watching over Laceno and guarding the landscape from above.</p><p>Climbing toward it, our view opens gradually. The lake, the plains, the surrounding peaks reveal their beauty. Nature seems to remind us how small we are, yet how extraordinary it is to be part of it all.</p><p>Perhaps that is where the deeper meaning of walking is born: not conquering the mountain, but learning to feel like guests of its grandeur.</p>',
+          ch4Title: 'The Silence That Speaks',
+          ch4Body: '<p>Along the way there are moments when words are unnecessary.</p><p>The sound of footsteps, breathing growing steadier, wind moving through grass and leaves. Everything seems to find a natural rhythm.</p><p>In that silence each person meets something different: an unfinished thought, a memory, a worry, gratitude, a longing.</p><p>The mountain does not ask who we are, what we do, how important we are, or what we have achieved. It welcomes us simply as we are.</p><p>And so the walk becomes an inner journey too.</p><p>Maybe we climb to see a view, yet along the road we discover that the most important view is the one slowly opening up inside us.</p>',
+          ch5Title: 'The Cross on the Summit',
+          ch5Body: '<p>And then, at last, the summit.</p><p>The cross appears before us, like a sign pointing not only to the highest spot on our route, but to the meaning of everything we crossed to get there.</p><p>We pause.</p><p>Breathing slows back down. Effort gives way to wonder. Our eyes wander across valleys, peaks, distant villages. Laceno looks different from up here than it did at the start.</p><p>Up there, the cross can hold a different meaning for each of us: faith, hope, protection, gratitude, sacrifice, renewal.</p><p>For believers, it can be a moment of prayer and trust. For those seeking a genuine connection with nature, an invitation to recognize the beauty and fragility of life.</p><p>For everyone, without exception, that peak is an achievement.</p><p>Not because we conquered the mountain, but because we chose to take on the walk. Because we shared the climb. Because, step by step, we made it there.</p><p>And up there, perhaps we realize the greatest joy is not arriving, but not walking alone.</p>',
+          ch6Title: 'The Summit Is Not the End',
+          ch6Body: '<p>The mountain has gifted us its view, and now it is time to head back.</p><p>Going down means carrying back to the valley something we gathered up high. A feeling, an image, a smile, a reflection—something we may not be able to explain right away, yet it will stay with us far from these trails.</p><p>The return reminds us that every experience, however beautiful, is not meant to be held onto, but lived and carried forward.</p><p>The trail we once climbed looking up toward the peak now guides us toward home. Walking it again, we notice we set out one way and are coming back another.</p><p>The mountain stays still. We, however, have changed—even if just a little.</p>',
+          ch7Title: 'The Meaning of Walking Together',
+          ch7Body: '<p>Perhaps the true meaning of this day is not held in the miles walked, nor in the elevation gained, nor in the photo taken at the top.</p><p>It lives in the people we met along the trail.</p><p>In those who waited when we were slower. In those who encouraged us when the slope grew steep. In those who shared a laugh, a sip of water, a piece of bread, a kind word.</p><p>Because in the mountains we discover that everyone\'s pace is different, yet the direction can be the same.</p><p>And when we walk together, effort feels lighter, joys grow bigger, and even a simple climb can become a lasting memory.</p>',
+          finalBody: '<h3>Final Message – The Mountain Within Us</h3><p>We started from Santa Maria La Chiusa, walked the trail, and climbed toward Piscacca—the mountain locals call by its oldest, most familiar name, their own.</p><p>We left behind the lowlands, the noise, the rush. We walked, we worked for it, we breathed.</p><p>And up there before the cross, we discovered that every summit reached is also a place from which to set out again.</p><p>The mountain teaches us that life is not a race, but a walk. That we cannot always choose the incline, the wind, or the road, yet we can choose who we walk with and the spirit with which we climb.</p><p>It teaches us that beauty is often hidden in the simplest steps, that silence can speak, and that shared effort becomes lighter.</p><p>Today we did not just reach a peak.</p><p>Today we walked together.</p><p>And perhaps, returning to the valley, we will carry a small piece of that mountain with us: in our thoughts, in our friendships, in how we look at the world.</p><p>Because mountains are climbed with our feet, but the finest experiences are reached with our heart.</p>',
+          surveyTitle: 'Evaluation Survey: Mountain Trails Map Website',
+          surveyIntro: 'Thank you for visiting our website! Your feedback is valuable to help us improve your experience and the safety of your hikes.',
+          surveyTime: 'This survey will take less than 3 minutes.',
+          openSurvey: 'Open survey',
+          closeSurvey: 'Close survey',
+          s1Title: '1. User Profile and Frequency',
+          qFreq: 'How often do you go hiking/trekking?',
+          qFreqO1: 'Occasionally (a few times a year)',
+          qFreqO2: 'Regularly (1-2 times a month)',
+          qFreqO3: 'Very often (every weekend or more)',
+          qExp: 'How do you rate your mountain experience level?',
+          qExpO1: 'Beginner',
+          qExpO2: 'Intermediate',
+          qExpO3: 'Expert / Professional',
+          s2Title: '2. Ease of Use (Usability)',
+          qNav: 'How did you find the general navigation on the site? (Scale 1 to 5)',
+          legend15Clear: '1 = Not clear at all · 2 = Slightly clear · 3 = Clear · 4 = Fairly clear · 5 = Very clear',
+          qMobile: 'Does the site load quickly and feel easy to use on a smartphone?',
+          qMobileO1: 'Yes, perfectly',
+          qMobileO2: 'Fairly well, with occasional slowdowns',
+          qMobileO3: 'No, it is hard to use on mobile',
+          s3Title: '3. Map and Information Evaluation',
+          qMapClear: 'Is the trail map clear and easy to read? (Scale 1 to 5)',
+          qInfoUseful: 'Which information do you find most useful among what is available? (Multiple choice)',
+          qInfoO1: 'GPS track / Elevation gain / Length',
+          qInfoO2: 'Trail difficulty grade (E, EE, EEA)',
+          qInfoO3: 'Points of interest (shelters, springs, bivouacs)',
+          qInfoO4: 'Real-time trail status (e.g. landslides, snow, closures)',
+          qInfoO5: 'Photos and reviews from other users',
+          qPlan: 'Did you find all the information you needed to plan your hike?',
+          qPlanO1: 'Yes, everything I needed',
+          qPlanO2: 'Partially (specify what was missing in final comments)',
+          qPlanO3: 'No, I had to look elsewhere',
+          s4Title: '4. Technical Features',
+          qGpx: 'Have you used or do you plan to use GPX/KML track downloads?',
+          qGpxO1: 'Yes, I found it very useful',
+          qGpxO2: 'No, I don\'t need it / don\'t know how to use it',
+          qGpxO3: 'I tried, but experienced technical issues',
+          qLoc: 'How do you rate location accuracy on the map? (Scale 1 to 5)',
+          s5Title: '5. Overall Satisfaction and Future',
+          qSat: 'Overall, how satisfied are you with this site? (Scale 1 to 5)',
+          legend15Sat: '1 = Not satisfied at all · 2 = Slightly satisfied · 3 = Satisfied · 4 = Fairly satisfied · 5 = Extremely satisfied',
+          qRec: 'Would you recommend this site to another mountain enthusiast?',
+          qRecO1: 'Yes, definitely',
+          qRecO2: 'Maybe',
+          qRecO3: 'No',
+          qImp: 'What could we improve or add to make the site perfect? (e.g. integrated weather, forum, more photos...)',
+          qImpPh: 'Open answer...',
+          surveyClosing: 'Thank you for completing the survey and helping us improve it.',
+          surveySubmit: 'Submit survey',
+          feedbackThanks: 'Thank you for completing the survey and helping us improve it!',
+          fbFreq: 'Frequency',
+          fbExp: 'Experience',
+          fbNav: 'Navigation',
+          fbMobile: 'Smartphone',
+          fbMapClear: 'Map clarity',
+          fbInfoUseful: 'Useful info',
+          fbPlan: 'Planning',
+          fbGpx: 'GPX/KML tracks',
+          fbLoc: 'Location accuracy',
+          fbSat: 'Overall satisfaction',
+          fbRec: 'Would recommend',
+          fbImp: 'Suggestions',
+          footerText: 'High-Altitude Community · Laceno Trail No. 1 — Piscacca'
+        },
+        es: {
+          pageTitle: 'Comunidad de Alta Montaña — Piscacca',
+          langGroupLabel: 'Seleccionar idioma',
+          eyebrow: 'Comunidad de Alta Montaña',
+          siteTitle: 'Piscacca – Donde el camino encuentra el cielo',
+          siteSubtitle: 'Un camino, una montaña, una cruz. Y todo lo que llevamos dentro cuando decidimos subir.',
+          quickNavLabel: 'Navegación rápida',
+          navMap: 'Ruta y mapa',
+          navStory: 'El relato',
+          navFinal: 'Mensaje final',
+          navSurvey: 'Cuestionario',
+          qrLabel: 'Código QR del sitio',
+          qrAlt: 'Código QR para abrir el sitio en el teléfono',
+          mapTitle: 'La ruta y el mapa',
+          mapDesc: 'El sendero n.º 1 del Laceno une Santa Maria (La Chiusa) con Piscacca (Monte Magnone). Es un camino de tierra, descrito en la cartografía turística local como fácil, con un tiempo orientativo de alrededor de una hora y media de subida y vistas naturales destacadas. La cruz en la cumbre es el punto simbólico que concluye la caminata.',
+          summaryHeading: 'En resumen',
+          metaTrailLabel: 'Sendero',
+          metaTrailVal: 'N.º 1 del Laceno (Monti Picentini)',
+          metaStartLabel: 'Salida',
+          metaStartVal: 'Santa Maria La Chiusa (Laceno)',
+          metaEndLabel: 'Meta',
+          metaEndVal: 'Piscacca / Monte Magnone',
+          metaDiffLabel: 'Duración y dificultad',
+          metaDiffVal: '~1h 30\' de subida · Fácil (tierra)',
+          mapIframeTitle: 'Mapa de la ruta hacia Piscacca',
+          openMapBtn: 'Abrir mapa a pantalla completa',
+          storyTitle: 'El camino hacia Piscacca',
+          ch1Title: 'La llamada de la partida',
+          ch1Body: '<p>Hay senderos que no empiezan cuando ponemos el primer pie en el suelo. Empiezan mucho antes, cuando nace el deseo de alejarse del ruido, de respirar más hondo, de reencontrar algo que en la vida diaria corremos el riesgo de perder.</p><p>Nuestro camino comienza en Santa Maria La Chiusa, en el corazón del Laceno. Frente a nosotros se abre la montaña, silenciosa, aparentemente inmóvil, pero lista para hablar a quien sepa escuchar.</p><p>No estamos aquí solo para alcanzar una cumbre. Estamos aquí para recorrer un trozo de naturaleza, para dejar atrás las prisas, para compartir pasos, palabras, sonrisas y quizá también algún cansancio.</p><p>Porque cada subida, en el fondo, es una pequeña decisión: la de no quedarse donde sería más cómodo detenerse.</p>',
+          ch2Title: 'El camino del esfuerzo y la belleza',
+          ch2Body: '<p>El sendero empieza a subir con suavidad. El terreno cuenta el paso de generaciones, de pastores, de caminantes, de personas que cruzaron estas tierras sin necesitar dejar grandes marcas más allá de sus propias pisadas.</p><p>A nuestro alrededor, la naturaleza cambia poco a poco. Los prados se alternan con la vegetación, el viento acompaña el avance y la mirada, casi sin darnos cuenta, empieza a ampliarse.</p><p>Caminando, aprendemos que no hace falta correr. La montaña no premia a quien llega primero, sino a quien sabe apreciar lo que encuentra en el camino.</p><p>Hay quien camina en silencio, quien cuenta una historia, quien bromea para aliviar la subida. Y llega ese instante en que miras atrás y descubres que el paisaje ya ha cambiado, que el punto de partida parece más lejano y que, sin notarlo, ya has superado parte de tus dificultades.</p><p>La subida nos enseña algo sencillo: no siempre hay que mirar la cima; a veces basta con concentrarse en el siguiente paso.</p>',
+          ch3Title: 'La montaña que guarda sus nombres',
+          ch3Body: '<p>Frente a nosotros se alza el Monte Magnone.</p><p>Pero para quienes viven en estas tierras, para quienes las han recorrido desde niños, para quienes conocen sus relatos y tradiciones, esta montaña también tiene otro nombre: Piscacca.</p><p>Y los nombres de los lugares nunca son solo nombres. Son memoria. Son voces transmitidas. Son la forma en que una comunidad reconoce su tierra y la siente suya.</p><p>Piscacca no es solo una cumbre en el mapa. Es una referencia, un perfil familiar, una presencia que observa el Laceno y parece custodiar el paisaje desde arriba.</p><p>Subiendo hacia ella, nuestra mirada se abre poco a poco. El lago, los llanos, las montañas cercanas empiezan a mostrarse en toda su belleza. La naturaleza parece recordarnos lo pequeños que somos, pero también lo extraordinario que es formar parte de todo esto.</p><p>Y quizá ahí nace el sentido más hondo de caminar: no conquistar la montaña, sino aprender a sentirse huésped de su grandeza.</p>',
+          ch4Title: 'El silencio que habla',
+          ch4Body: '<p>Durante el camino hay momentos en que las palabras sobran.</p><p>El sonido de los pasos, la respiración que se vuelve más profunda, el viento que cruza los prados y las hojas. Todo parece hallar un ritmo natural.</p><p>En ese silencio cada uno encuentra algo distinto: un pensamiento pendiente, un recuerdo, una preocupación, gratitud, un deseo.</p><p>La montaña no nos pregunta quiénes somos, qué hacemos, cuánto valemos ni qué hemos logrado. Nos acoge tal como somos.</p><p>Y entonces caminar se convierte también en un viaje hacia dentro.</p><p>Tal vez subimos para ver un paisaje, pero en el camino descubrimos que el paisaje más importante es el que se abre despacio dentro de nosotros.</p>',
+          ch5Title: 'La cruz en la cumbre',
+          ch5Body: '<p>Y por fin, la cumbre.</p><p>La cruz aparece ante nosotros como un signo que señala no solo el punto más alto de la ruta, sino el sentido de todo lo recorrido para llegar hasta aquí.</p><p>Nos detenemos.</p><p>El aliento vuelve a calmarse. El cansancio deja paso al asombro. La mirada se pierde entre valles, cumbres, pueblos lejanos. El Laceno se ve desde arriba distinto a como parecía al empezar.</p><p>Allí arriba, la cruz puede ser un símbolo distinto para cada persona: fe, esperanza, amparo, gratitud, sacrificio, renacimiento.</p><p>Para quien cree, puede ser un instante de oración y entrega. Para quien busca un contacto sincero con la naturaleza, una invitación a reconocer la belleza y la fragilidad de la vida.</p><p>Pero para todos, sin excepción, esa cima es una conquista.</p><p>No porque hayamos vencido a la montaña, sino porque elegimos afrontar el camino. Porque compartimos la subida. Porque, paso a paso, llegamos hasta allí.</p><p>Y allí arriba, quizá notamos que la mayor alegría no es haber llegado, sino no haber caminado solos.</p>',
+          ch6Title: 'La cumbre no es el final',
+          ch6Body: '<p>La montaña nos ha regalado su panorama, pero ahora toca regresar.</p><p>Bajar significa llevar de vuelta al valle algo recogido arriba. Una sensación, una imagen, una sonrisa, una reflexión. Algo que tal vez no sepamos explicar de inmediato, pero que nos acompañará lejos de estos senderos.</p><p>El regreso recuerda que cada experiencia, por hermosa que sea, no está hecha para retenerse, sino para vivirse y llevarse con uno.</p><p>El sendero que antes subíamos mirando hacia la cima ahora nos guía hacia casa. Al recorrerlo de vuelta, notamos que salimos de un modo y regresamos de otro.</p><p>La montaña sigue ahí, inmóvil. Nosotros, en cambio, hemos cambiado, aunque sea un poco.</p>',
+          ch7Title: 'El significado de caminar juntos',
+          ch7Body: '<p>Tal vez el verdadero sentido de este día no esté en los kilómetros recorridos, ni en el desnivel, ni en la foto tomada arriba.</p><p>Está en las personas que encontramos en el camino.</p><p>En quien nos esperó cuando íbamos más despacio. En quien nos animó cuando pesaba la subida. En quien compartió una risa, un trago de agua, un trozo de pan, una palabra amable.</p><p>Porque en la montaña se descubre que el paso de cada uno es distinto, pero la dirección puede ser la misma.</p><p>Y cuando se camina juntos, el esfuerzo pesa menos, las alegrías se agrandan y hasta una subida sencilla puede volverse un recuerdo duradero.</p>',
+          finalBody: '<h3>Mensaje final – La montaña dentro de nosotros</h3><p>Salimos de Santa Maria La Chiusa, recorrimos el sendero y subimos hacia Piscacca, la montaña que los vecinos llaman con su nombre más antiguo, más cercano, más suyo.</p><p>Dejamos atrás el llano, el ruido, las prisas. Caminamos, nos esforzamos, respiramos.</p><p>Y arriba, ante la cruz, descubrimos que cada cumbre alcanzada es también un punto desde el que volver a empezar.</p><p>La montaña nos enseña que la vida no es una carrera, sino un camino. Que no siempre podemos elegir la pendiente, el viento o la ruta, pero sí con quién caminar y con qué ánimo afrontar la subida.</p><p>Nos enseña que la belleza suele ocultarse en los pasos más sencillos, que el silencio sabe hablar y que el esfuerzo compartido se vuelve más ligero.</p><p>Hoy no solo hemos alcanzado una cima.</p><p>Hoy hemos caminado juntos.</p><p>Y quizá, al volver al valle, llevaremos con nosotros una pequeña parte de esa montaña: en nuestros pensamientos, en nuestras amistades, en nuestra manera de mirar el mundo.</p><p>Porque las montañas se suben con los pies, pero las mejores experiencias se alcanzan con el corazón.</p>',
+          surveyTitle: 'Cuestionario de Evaluación: Sitio de Mapas de Senderos de Montaña',
+          surveyIntro: '¡Gracias por visitar nuestro sitio! Tu opinión es valiosa para ayudarnos a mejorar tu experiencia y la seguridad de tus excursiones.',
+          surveyTime: 'Este cuestionario te llevará menos de 3 minutos.',
+          openSurvey: 'Abrir el cuestionario',
+          closeSurvey: 'Cerrar el cuestionario',
+          s1Title: '1. Perfil del Usuario y Frecuencia',
+          qFreq: '¿Con qué frecuencia practicas senderismo/trekking?',
+          qFreqO1: 'Ocasionalmente (pocas veces al año)',
+          qFreqO2: 'Regularmente (1-2 veces al mes)',
+          qFreqO3: 'Muy a menudo (todos los fines de semana o más)',
+          qExp: '¿Cómo evalúas tu nivel de experiencia en la montaña?',
+          qExpO1: 'Principiante',
+          qExpO2: 'Intermedio',
+          qExpO3: 'Experto / Profesional',
+          s2Title: '2. Facilidad de Uso del Sitio (Usabilidad)',
+          qNav: '¿Qué te pareció la navegación general del sitio? (Escala del 1 al 5)',
+          legend15Clear: '1 = Nada clara · 2 = Poco clara · 3 = Clara · 4 = Bastante clara · 5 = Clarísima',
+          qMobile: '¿El sitio carga rápido y es fácil de usar desde el teléfono?',
+          qMobileO1: 'Sí, perfectamente',
+          qMobileO2: 'Bastante bien, aunque noto alguna lentitud',
+          qMobileO3: 'No, es difícil de usar en móvil',
+          s3Title: '3. Evaluación del Mapa y de la Información',
+          qMapClear: '¿El mapa de senderos es claro y fácil de leer? (Escala del 1 al 5)',
+          qInfoUseful: '¿Qué información consideras más útil de la disponible? (Selección múltiple)',
+          qInfoO1: 'Track GPS / Desnivel / Longitud',
+          qInfoO2: 'Grado de dificultad del sendero (E, EE, EEA)',
+          qInfoO3: 'Puntos de interés (refugios, fuentes, vivacs)',
+          qInfoO4: 'Estado del sendero en tiempo real (ej. desprendimientos, nieve, cierres)',
+          qInfoO5: 'Fotos y reseñas de otros usuarios',
+          qPlan: '¿Encontraste toda la información que buscabas para planificar tu excursión?',
+          qPlanO1: 'Sí, todo lo que necesitaba',
+          qPlanO2: 'Parcialmente (especificar qué faltaba en los comentarios finales)',
+          qPlanO3: 'No, tuve que buscar en otro lugar',
+          s4Title: '4. Funciones Técnicas',
+          qGpx: '¿Has utilizado o piensas utilizar la descarga de tracks GPX/KML?',
+          qGpxO1: 'Sí, me resultó muy útil',
+          qGpxO2: 'No, no lo necesito / no sé cómo usarlo',
+          qGpxO3: 'Lo intenté, pero tuve problemas técnicos',
+          qLoc: '¿Cómo valoras la precisión de la ubicación en el mapa? (Escala del 1 al 5)',
+          s5Title: '5. Satisfacción General y Futuro',
+          qSat: 'En general, ¿qué tan satisfecho estás con este sitio? (Escala del 1 al 5)',
+          legend15Sat: '1 = Nada satisfecho · 2 = Poco satisfecho · 3 = Satisfecho · 4 = Bastante satisfecho · 5 = Extremadamente satisfecho',
+          qRec: '¿Recomendarías este sitio a otro aficionado a la montaña?',
+          qRecO1: 'Sí, seguramente',
+          qRecO2: 'Quizá',
+          qRecO3: 'No',
+          qImp: '¿Qué podríamos mejorar o añadir para hacer el sitio perfecto? (Ej. clima integrado, foro, más fotos...)',
+          qImpPh: 'Respuesta abierta...',
+          surveyClosing: 'Gracias por completar el cuestionario y ayudarnos a mejorarlo.',
+          surveySubmit: 'Enviar cuestionario',
+          feedbackThanks: '¡Gracias por completar el cuestionario y ayudarnos a mejorarlo!',
+          fbFreq: 'Frecuencia',
+          fbExp: 'Experiencia',
+          fbNav: 'Navegación',
+          fbMobile: 'Teléfono',
+          fbMapClear: 'Claridad del mapa',
+          fbInfoUseful: 'Info útil',
+          fbPlan: 'Planificación',
+          fbGpx: 'Tracks GPX/KML',
+          fbLoc: 'Precisión de ubicación',
+          fbSat: 'Satisfacción general',
+          fbRec: 'Lo recomendarías',
+          fbImp: 'Sugerencias',
+          footerText: 'Comunidad de Alta Montaña · Sendero n.º 1 del Laceno — Piscacca'
+        }
+      };
+
+      var currentLang = 'it';
       var toggleBtn = document.getElementById('toggle-survey-btn');
       var navSurveyLink = document.getElementById('nav-questionario-link');
       var panel = document.getElementById('survey-panel');
       var form = document.getElementById('piscacca-survey-form');
       var feedback = document.getElementById('survey-feedback');
+      var langButtons = document.querySelectorAll('.lang-btn');
+
+      function updateToggleLabel() {
+        if (!toggleBtn) return;
+        var dict = translations[currentLang] || translations.it;
+        var isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+        toggleBtn.textContent = isExpanded ? dict.closeSurvey : dict.openSurvey;
+      }
+
+      function applyLanguage(lang) {
+        var dict = translations[lang] || translations.it;
+        currentLang = translations[lang] ? lang : 'it';
+        document.documentElement.lang = currentLang;
+        document.title = dict.pageTitle;
+
+        langButtons.forEach(function (btn) {
+          var isSelected = btn.getAttribute('data-lang') === currentLang;
+          btn.setAttribute('aria-pressed', String(isSelected));
+        });
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) {
+            el.textContent = dict[key];
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n-html');
+          if (dict[key] !== undefined) {
+            el.innerHTML = dict[key];
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n-placeholder');
+          if (dict[key] !== undefined) {
+            el.setAttribute('placeholder', dict[key]);
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-title]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n-title');
+          if (dict[key] !== undefined) {
+            el.setAttribute('title', dict[key]);
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n-alt');
+          if (dict[key] !== undefined) {
+            el.setAttribute('alt', dict[key]);
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-aria-label]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n-aria-label');
+          if (dict[key] !== undefined) {
+            el.setAttribute('aria-label', dict[key]);
+          }
+        });
+
+        updateToggleLabel();
+      }
+
+      langButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLanguage(btn.getAttribute('data-lang'));
+        });
+      });
 
       if (!toggleBtn || !panel || !form || !feedback) return;
 
       function setSurveyOpen(open) {
         toggleBtn.setAttribute('aria-expanded', String(open));
         panel.hidden = !open;
-        toggleBtn.textContent = open ? 'Chiudi il questionario' : 'Apri il questionario';
+        updateToggleLabel();
       }
 
       toggleBtn.addEventListener('click', function () {
@@ -1240,6 +1689,7 @@
 
       form.addEventListener('submit', function (event) {
         event.preventDefault();
+        var dict = translations[currentLang] || translations.it;
 
         var frequenza = getCheckedRadioValue('frequenza');
         var esperienza = getCheckedRadioValue('esperienza');
@@ -1257,19 +1707,19 @@
           .call(form.querySelectorAll('input[name="info_utili"]:checked'))
           .map(function (el) { return el.value; });
 
-        var parti = ['Grazie per aver compilato il questionario, ed averci aiutato a migliorarlo!'];
-        if (frequenza) parti.push('Frequenza: ' + frequenza + '.');
-        if (esperienza) parti.push('Esperienza: ' + esperienza + '.');
-        if (navigazione) parti.push('Navigazione: ' + navigazione + '/5.');
-        if (mobile) parti.push('Smartphone: ' + mobile + '.');
-        if (mappaChiarezza) parti.push('Chiarezza mappa: ' + mappaChiarezza + '/5.');
-        if (infoUtili.length) parti.push('Info utili: ' + infoUtili.join(', ') + '.');
-        if (infoPianificazione) parti.push('Pianificazione: ' + infoPianificazione + '.');
-        if (tracceGpx) parti.push('Tracce GPX/KML: ' + tracceGpx + '.');
-        if (localizzazione) parti.push('Localizzazione: ' + localizzazione + '/5.');
-        if (soddisfazione) parti.push('Soddisfazione generale: ' + soddisfazione + '/5.');
-        if (consiglieresti) parti.push('Lo consiglieresti: ' + consiglieresti + '.');
-        if (miglioramenti) parti.push('Suggerimenti: "' + miglioramenti + '".');
+        var parti = [dict.feedbackThanks];
+        if (frequenza) parti.push(dict.fbFreq + ': ' + frequenza + '.');
+        if (esperienza) parti.push(dict.fbExp + ': ' + esperienza + '.');
+        if (navigazione) parti.push(dict.fbNav + ': ' + navigazione + '/5.');
+        if (mobile) parti.push(dict.fbMobile + ': ' + mobile + '.');
+        if (mappaChiarezza) parti.push(dict.fbMapClear + ': ' + mappaChiarezza + '/5.');
+        if (infoUtili.length) parti.push(dict.fbInfoUseful + ': ' + infoUtili.join(', ') + '.');
+        if (infoPianificazione) parti.push(dict.fbPlan + ': ' + infoPianificazione + '.');
+        if (tracceGpx) parti.push(dict.fbGpx + ': ' + tracceGpx + '.');
+        if (localizzazione) parti.push(dict.fbLoc + ': ' + localizzazione + '/5.');
+        if (soddisfazione) parti.push(dict.fbSat + ': ' + soddisfazione + '/5.');
+        if (consiglieresti) parti.push(dict.fbRec + ': ' + consiglieresti + '.');
+        if (miglioramenti) parti.push(dict.fbImp + ': "' + miglioramenti + '".');
 
         feedback.textContent = parti.join(' ');
         feedback.hidden = false;
