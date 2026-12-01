@@ -336,6 +336,11 @@
       padding: 1.15rem 1rem;
     }
 
+    .survey-meta-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
     .survey-toggle-btn {
       display: inline-flex;
       align-items: center;
@@ -350,7 +355,7 @@
       font-size: 0.95rem;
       cursor: pointer;
       width: 100%;
-      margin-top: 0.5rem;
+      margin-top: 0.35rem;
     }
 
     .survey-toggle-btn:hover,
@@ -364,21 +369,94 @@
       border-top: 1px solid var(--border-light);
     }
 
-    .survey-field {
-      margin-bottom: 0.9rem;
+    .survey-section {
+      padding: 0.85rem 0;
+      border-top: 1px solid var(--border-light);
     }
 
-    .survey-field label {
+    .survey-section:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .survey-section-title {
+      margin: 0 0 0.65rem;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .survey-question {
+      margin-bottom: 0.95rem;
+    }
+
+    .survey-question:last-child {
+      margin-bottom: 0;
+    }
+
+    .survey-q-label {
       display: block;
       font-size: 0.9rem;
       font-weight: 600;
       color: var(--text-main);
       margin-bottom: 0.35rem;
+      line-height: 1.4;
     }
 
-    .survey-field select,
-    .survey-field input[type="text"],
-    .survey-field textarea {
+    .survey-scale-legend {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+      line-height: 1.35;
+    }
+
+    .survey-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .survey-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      line-height: 1.35;
+      color: var(--text-main);
+      cursor: pointer;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 0.45rem 0.6rem;
+    }
+
+    .survey-option input {
+      margin-top: 0.15rem;
+      flex: 0 0 auto;
+    }
+
+    .survey-scale-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.35rem;
+    }
+
+    .survey-scale-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.15rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 0.4rem 0.2rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .survey-question textarea {
       width: 100%;
       padding: 0.6rem 0.75rem;
       border-radius: 10px;
@@ -386,12 +464,16 @@
       background: var(--bg-card);
       color: var(--text-main);
       font-family: inherit;
-      font-size: 0.95rem;
-    }
-
-    .survey-field textarea {
+      font-size: 0.92rem;
       min-height: 84px;
       resize: vertical;
+    }
+
+    .survey-closing-note {
+      font-size: 0.88rem;
+      font-style: italic;
+      color: var(--text-muted);
+      margin: 0.65rem 0 0.85rem;
     }
 
     .survey-submit-btn {
@@ -402,8 +484,8 @@
       padding: 0.55rem 1rem;
       border-radius: 10px;
       border: 1.5px solid var(--primary);
-      background: var(--bg-card);
-      color: var(--primary-dark);
+      background: var(--primary);
+      color: #ffffff;
       font-weight: 600;
       font-size: 0.92rem;
       cursor: pointer;
@@ -412,8 +494,8 @@
 
     .survey-submit-btn:hover,
     .survey-submit-btn:focus {
-      background: var(--primary);
-      color: #ffffff;
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
     }
 
     .survey-feedback {
@@ -422,7 +504,8 @@
       border-radius: 10px;
       background: var(--bg-accent-soft);
       color: var(--primary-dark);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
+      line-height: 1.45;
     }
 
     /* FOOTER */
@@ -541,12 +624,12 @@
       }
 
       .final-row .final-message {
-        flex: 1 1 58%;
+        flex: 1 1 54%;
         min-width: 0;
       }
 
       .final-row .survey-box {
-        flex: 1 1 42%;
+        flex: 1 1 46%;
         min-width: 0;
       }
 
@@ -827,8 +910,9 @@
         </div>
 
         <aside id="questionario" class="survey-box" aria-labelledby="titolo-questionario">
-          <h3>Questionario della Comunità</h3>
-          <p>Ti va di lasciare una tua impressione sul cammino verso Piscacca? Apri il questionario e condividi la tua voce.</p>
+          <h3 id="titolo-questionario">Questionario di Valutazione: Sito Mappe Sentieri Montani</h3>
+          <p>Grazie per aver visitato il nostro sito! Il tuo feedback è prezioso per aiutarci a migliorare la tua esperienza e la sicurezza delle tue escursioni.</p>
+          <p class="survey-meta-note">Questo questionario richiederà meno di 3 minuti.</p>
 
           <button
             type="button"
@@ -841,31 +925,221 @@
 
           <div id="survey-panel" class="survey-panel" hidden>
             <form id="piscacca-survey-form">
-              <div class="survey-field">
-                <label for="nome-camminatore">Il tuo nome o soprannome</label>
-                <input type="text" id="nome-camminatore" name="nome" placeholder="Es. Marco / Camminatore del Laceno">
+              <!-- 1. PROFILO DELL'UTENTE E FREQUENZA -->
+              <div class="survey-section">
+                <h4 class="survey-section-title">1. Profilo dell'Utente e Frequenza</h4>
+
+                <div class="survey-question">
+                  <span class="survey-q-label">Con quale frequenza pratichi escursionismo/trekking?</span>
+                  <div class="survey-options">
+                    <label class="survey-option">
+                      <input type="radio" name="frequenza" value="Saltuariamente (poche volte all'anno)">
+                      <span>Saltuariamente (poche volte all'anno)</span>
+                    </label>
+                    <label class="survey-option">
+                      <input type="radio" name="frequenza" value="Regolarmente (1-2 volte al mese)">
+                      <span>Regolarmente (1-2 volte al mese)</span>
+                    </label>
+                    <label class="survey-option">
+                      <input type="radio" name="frequenza" value="Molto spesso (tutti i fine settimana o più)">
+                      <span>Molto spesso (tutti i fine settimana o più)</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="survey-question">
+                  <span class="survey-q-label">Come valuti il tuo livello di esperienza in montagna?</span>
+                  <div class="survey-options">
+                    <label class="survey-option">
+                      <input type="radio" name="esperienza" value="Principiante">
+                      <span>Principiante</span>
+                    </label>
+                    <label class="survey-option">
+                      <input type="radio" name="esperienza" value="Intermedio">
+                      <span>Intermedio</span>
+                    </label>
+                    <label class="survey-option">
+                      <input type="radio" name="esperienza" value="Esperto / Professionista">
+                      <span>Esperto / Professionista</span>
+                    </label>
+                  </div>
+                </div>
               </div>
 
-              <div class="survey-field">
-                <label for="momento-preferito">Quale momento del racconto ti ha colpito di più?</label>
-                <select id="momento-preferito" name="momento">
-                  <option value="">Seleziona un capitolo...</option>
-                  <option value="1 – Il richiamo della partenza">1 – Il richiamo della partenza</option>
-                  <option value="2 – La strada della fatica e della bellezza">2 – La strada della fatica e della bellezza</option>
-                  <option value="3 – La montagna che custodisce i suoi nomi">3 – La montagna che custodisce i suoi nomi</option>
-                  <option value="4 – Il silenzio che parla">4 – Il silenzio che parla</option>
-                  <option value="5 – La croce sulla vetta">5 – La croce sulla vetta</option>
-                  <option value="6 – La vetta non è la fine">6 – La vetta non è la fine</option>
-                  <option value="7 – Il significato del camminare insieme">7 – Il significato del camminare insieme</option>
-                </select>
+              <!-- 2. FACILITÀ D'USO DEL SITO (USABILITÀ) -->
+              <div class="survey-section">
+                <h4 class="survey-section-title">2. Facilità d'Uso del Sito (Usabilità)</h4>
+
+                <div class="survey-question">
+                  <span class="survey-q-label">Come hai trovato la navigazione generale sul sito? (Scala da 1 a 5)</span>
+                  <div class="survey-scale-legend">1 = Per niente chiara · 2 = Poco chiara · 3 = Chiara · 4 = Abbastanza chiara · 5 = Chiarissima</div>
+                  <div class="survey-scale-row">
+                    <label class="survey-scale-pill"><input type="radio" name="navigazione_scala" value="1"><span>1</span></label>
+                    <label class="survey-scale-pill"><input type="radio" name="navigazione_scala" value="2"><span>2</span></label>
+                    <label class="survey-scale-pill"><input type="radio" name="navigazione_scala" value="3"><span>3</span></label>
+                    <label class="survey-scale-pill"><input type="radio" name="navigazione_scala" value="4"><span>4</span></label>
+                    <label class="survey-scale-pill"><input type="radio" name="navigazione_scala" value="5"><span>5</span></label>
+                  </div>
+                </div>
+
+                <div class="survey-question">
+                  <span class="survey-q-label">Il sito si carica velocemente ed è facile da usare da smartphone?</span>
+                  <div class="survey-options">
+                    <label class="survey-option">
+                      <input type="radio" name="mobile_usabilita" value="Sì, perfettamente">
+                      <span>Sì, perfettamente</span>
+                    </label>
+                    <label class="survey-option">
+                      <input type="radio" name="mobile_usabilita" value="Abbastanza, ma riscontro qualche rallentamento">
+                      <span>Abbastanza, ma riscontro qualche rallentamento</span>
+                    </label>
+                    <label class="survey-option">
+                      <input type="radio" name="mobile_usabilita" value="No, è difficile da usare da mobile">
+                      <span>No, è difficile da usare da mobile</span>
+                    </label>
+                  </div>
+                </div>
               </div>
 
-              <div class="survey-field">
-                <label for="parola-montagna">Una parola o un pensiero che ti lascia Piscacca</label>
-                <textarea id="parola-montagna" name="pensiero" placeholder="Scrivi qui cosa ti ha trasmesso questo cammino..."></textarea>
+              <!-- 3. VALUTAZIONE DELLA MAPPA E DELLE INFORMAZIONI -->
+              <div class="survey-section">
+                <h4 class="survey-section-title">3. Valutazione della Mappa e delle Informazioni</h4>
+
+                <div class="survey-question">
+                  <span class="survey-q-label">La mappa dei sentieri è chiara e facile da leggere? (Scala da 1 a 5)</span>
+                  <div class="survey-scale-legend">1 = Per niente chiara · 2 = Poco chiara · 3 = Chiara · 4 = Abbastanza chiara · 5 = Chiarissima</div>
+                  <div class="survey-scale-row">
+                    <label class="survey-scale-pill"><input type="radio" name="mappa_chiarezza_scala" value="1"><span>1</span></label>
+                    <label class="survey-scale-pill"><input type="radio" name="mappa_chiarezza_scala" value="2"><span>2</span></label>
+                    <label class="survey-scale-pill"><input type="radio" name="mappa_chiarezza_scala" value="3"><span>3</span></label>
+                    <label class="survey-scale-pill"><input type="radio" name="mappa_chiarezza_scala" value="4"><span>4</span></label>
+                    <label class="survey-scale-pill"><input type="radio" name="mappa_chiarezza_scala" value="5"><span>5</span></label>
+                  </div>
+                </div>
+
+                <div class="survey-question">
+                  <span class="survey-q-label">Quali informazioni ritieni più utili tra quelle presenti? (Scelta multipla)</span>
+                  <div class="survey-options">
+                    <label class="survey-option">
+                      <input type="checkbox" name="info_utili" value="Tracciato GPS / Dislivello / Lunghezza">
+                      <span>Tracciato GPS / Dislivello / Lunghezza</span>
+                    </label>
+                    <label class="survey-option">
+                      <input type="checkbox" name="info_utili" value="Grado di difficoltà del sentiero (E, EE, EEA)">
+                      <span>Grado di difficoltà del sentiero (E, EE, EEA)</span>
+                    </label>
+                    <label class="survey-option">
+                      <input type="checkbox" name="info_utili" value="Punti di interesse (rifugi, sorgenti, bivacchi)">
+                      <span>Punti di interesse (rifugi, sorgenti, bivacchi)</span>
+                    </label>
+                    <label class="survey-option">
+                      <input type="checkbox" name="info_utili" value="Stato del sentiero in tempo reale (es. frane, neve, chiusure)">
+                      <span>Stato del sentiero in tempo reale (es. frane, neve, chiusure)</span>
+                    </label>
+                    <label class="survey-option">
+                      <input type="checkbox" name="info_utili" value="Foto e recensioni degli altri utenti">
+                      <span>Foto e recensioni degli altri utenti</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="survey-question">
+                  <span class="survey-q-label">Hai trovato tutte le informazioni che cercavi per pianificare la tua escursione?</span>
+                  <div class="survey-options">
+                    <label class="survey-option">
+                      <input type="radio" name="info_pianificazione" value="Sì, tutto quello che mi serviva">
+                      <span>Sì, tutto quello che mi serviva</span>
+                    </label>
+                    <label class="survey-option">
+                      <input type="radio" name="info_pianificazione" value="Parzialmente (specificare cosa mancava nei commenti finali)">
+                      <span>Parzialmente (specificare cosa mancava nei commenti finali)</span>
+                    </label>
+                    <label class="survey-option">
+                      <input type="radio" name="info_pianificazione" value="No, ho dovuto cercare altrove">
+                      <span>No, ho dovuto cercare altrove</span>
+                    </label>
+                  </div>
+                </div>
               </div>
 
-              <button type="submit" class="survey-submit-btn">Invia risposta</button>
+              <!-- 4. FUNZIONALITÀ TECNICHE -->
+              <div class="survey-section">
+                <h4 class="survey-section-title">4. Funzionalità Tecniche</h4>
+
+                <div class="survey-question">
+                  <span class="survey-q-label">Hai utilizzato o intendi utilizzare la funzione di download delle tracce GPX/KML?</span>
+                  <div class="survey-options">
+                    <label class="survey-option">
+                      <input type="radio" name="tracce_gpx" value="Sì, l'ho trovata molto utile">
+                      <span>Sì, l'ho trovata molto utile</span>
+                    </label>
+                    <label class="survey-option">
+                      <input type="radio" name="tracce_gpx" value="No, non mi serve / non so come usarla">
+                      <span>No, non mi serve / non so come usarla</span>
+                    </label>
+                    <label class="survey-option">
+                      <input type="radio" name="tracce_gpx" value="Ho provato, ma ho riscontrato problemi tecnici">
+                      <span>Ho provato, ma ho riscontrato problemi tecnici</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="survey-question">
+                  <span class="survey-q-label">Come valuti la precisione della localizzazione sulla mappa? (Scala da 1 a 5)</span>
+                  <div class="survey-scale-legend">1 = Per niente chiara · 2 = Poco chiara · 3 = Chiara · 4 = Abbastanza chiara · 5 = Chiarissima</div>
+                  <div class="survey-scale-row">
+                    <label class="survey-scale-pill"><input type="radio" name="localizzazione_scala" value="1"><span>1</span></label>
+                    <label class="survey-scale-pill"><input type="radio" name="localizzazione_scala" value="2"><span>2</span></label>
+                    <label class="survey-scale-pill"><input type="radio" name="localizzazione_scala" value="3"><span>3</span></label>
+                    <label class="survey-scale-pill"><input type="radio" name="localizzazione_scala" value="4"><span>4</span></label>
+                    <label class="survey-scale-pill"><input type="radio" name="localizzazione_scala" value="5"><span>5</span></label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 5. SODDISFAZIONE GENERALE E FUTURO -->
+              <div class="survey-section">
+                <h4 class="survey-section-title">5. Soddisfazione Generale e Futuro</h4>
+
+                <div class="survey-question">
+                  <span class="survey-q-label">Nel complesso, quanto sei soddisfatto di questo sito? (Scala da 1 a 5)</span>
+                  <div class="survey-scale-legend">1 = Per nulla soddisfatto · 2 = Poco soddisfatto · 3 = Soddisfatto · 4 = Abbastanza soddisfatto · 5 = Estremamente soddisfatto</div>
+                  <div class="survey-scale-row">
+                    <label class="survey-scale-pill"><input type="radio" name="soddisfazione_scala" value="1"><span>1</span></label>
+                    <label class="survey-scale-pill"><input type="radio" name="soddisfazione_scala" value="2"><span>2</span></label>
+                    <label class="survey-scale-pill"><input type="radio" name="soddisfazione_scala" value="3"><span>3</span></label>
+                    <label class="survey-scale-pill"><input type="radio" name="soddisfazione_scala" value="4"><span>4</span></label>
+                    <label class="survey-scale-pill"><input type="radio" name="soddisfazione_scala" value="5"><span>5</span></label>
+                  </div>
+                </div>
+
+                <div class="survey-question">
+                  <span class="survey-q-label">Consiglieresti questo sito a un altro appassionato di montagna?</span>
+                  <div class="survey-options">
+                    <label class="survey-option">
+                      <input type="radio" name="consiglieresti" value="Sì, sicuramente">
+                      <span>Sì, sicuramente</span>
+                    </label>
+                    <label class="survey-option">
+                      <input type="radio" name="consiglieresti" value="Forse">
+                      <span>Forse</span>
+                    </label>
+                    <label class="survey-option">
+                      <input type="radio" name="consiglieresti" value="No">
+                      <span>No</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="survey-question">
+                  <label for="miglioramenti-aperti" class="survey-q-label">Cosa potremmo migliorare o aggiungere per rendere il sito perfetto? (Es. meteo integrato, forum, più foto...)</label>
+                  <textarea id="miglioramenti-aperti" name="miglioramenti" placeholder="Risposta aperta..."></textarea>
+                </div>
+              </div>
+
+              <p class="survey-closing-note">Grazie per aver compilato il questionario, ed averci aiutato a migliorarlo.</p>
+
+              <button type="submit" class="survey-submit-btn">Invia questionario</button>
             </form>
 
             <div id="survey-feedback" class="survey-feedback" role="status" aria-live="polite" hidden></div>
@@ -897,21 +1171,45 @@
         toggleBtn.textContent = isExpanded ? 'Apri il questionario' : 'Chiudi il questionario';
       });
 
+      function getCheckedRadioValue(name) {
+        var checked = form.querySelector('input[name="' + name + '"]:checked');
+        return checked ? checked.value : '';
+      }
+
       form.addEventListener('submit', function (event) {
         event.preventDefault();
-        var nome = document.getElementById('nome-camminatore').value.trim() || 'Camminatore';
-        var momento = document.getElementById('momento-preferito').value;
-        var pensiero = document.getElementById('parola-montagna').value.trim();
 
-        var messaggio = 'Grazie, ' + nome + '! La tua risposta è stata registrata per questa sessione.';
-        if (momento) {
-          messaggio += ' Capitolo scelto: ' + momento + '.';
-        }
-        if (pensiero) {
-          messaggio += ' Il tuo pensiero: "' + pensiero + '".';
-        }
+        var frequenza = getCheckedRadioValue('frequenza');
+        var esperienza = getCheckedRadioValue('esperienza');
+        var navigazione = getCheckedRadioValue('navigazione_scala');
+        var mobile = getCheckedRadioValue('mobile_usabilita');
+        var mappaChiarezza = getCheckedRadioValue('mappa_chiarezza_scala');
+        var infoPianificazione = getCheckedRadioValue('info_pianificazione');
+        var tracceGpx = getCheckedRadioValue('tracce_gpx');
+        var localizzazione = getCheckedRadioValue('localizzazione_scala');
+        var soddisfazione = getCheckedRadioValue('soddisfazione_scala');
+        var consiglieresti = getCheckedRadioValue('consiglieresti');
+        var miglioramenti = document.getElementById('miglioramenti-aperti').value.trim();
 
-        feedback.textContent = messaggio;
+        var infoUtili = Array.prototype.slice
+          .call(form.querySelectorAll('input[name="info_utili"]:checked'))
+          .map(function (el) { return el.value; });
+
+        var parti = ['Grazie per aver compilato il questionario, ed averci aiutato a migliorarlo!'];
+        if (frequenza) parti.push('Frequenza: ' + frequenza + '.');
+        if (esperienza) parti.push('Esperienza: ' + esperienza + '.');
+        if (navigazione) parti.push('Navigazione: ' + navigazione + '/5.');
+        if (mobile) parti.push('Smartphone: ' + mobile + '.');
+        if (mappaChiarezza) parti.push('Chiarezza mappa: ' + mappaChiarezza + '/5.');
+        if (infoUtili.length) parti.push('Info utili: ' + infoUtili.join(', ') + '.');
+        if (infoPianificazione) parti.push('Pianificazione: ' + infoPianificazione + '.');
+        if (tracceGpx) parti.push('Tracce GPX/KML: ' + tracceGpx + '.');
+        if (localizzazione) parti.push('Localizzazione: ' + localizzazione + '/5.');
+        if (soddisfazione) parti.push('Soddisfazione generale: ' + soddisfazione + '/5.');
+        if (consiglieresti) parti.push('Lo consiglieresti: ' + consiglieresti + '.');
+        if (miglioramenti) parti.push('Suggerimenti: "' + miglioramenti + '".');
+
+        feedback.textContent = parti.join(' ');
         feedback.hidden = false;
         form.reset();
       });
