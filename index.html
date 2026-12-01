@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -134,15 +133,22 @@
       background: var(--bg-card);
       border: 1px solid var(--border-light);
       border-radius: var(--radius);
-      padding: 0.5rem;
+      padding: 0.6rem;
       box-shadow: 0 2px 10px rgba(20, 35, 25, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
+    /* Su smartphone mostriamo l'immagine intera senza tagliare la scritta */
     .side-photo img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 360px;
+      object-fit: contain;
       border-radius: 10px;
+      margin: 0 auto;
     }
 
     .map-row .card {
@@ -349,13 +355,16 @@
       }
 
       .side-photo {
-        flex: 0 0 210px;
+        flex: 0 0 230px;
         position: sticky;
         top: 1rem;
       }
 
       .side-photo img {
-        height: 240px;
+        width: 100%;
+        height: auto;
+        max-height: 280px;
+        object-fit: contain;
       }
 
       .map-row .card {
@@ -526,4 +535,32 @@
       <article class="chapter">
         <span class="chapter-tag">7</span>
         <h3>Il significato del camminare insieme</h3>
-        <p>Forse il vero
+        <p>Forse il vero significato di questa giornata non è racchiuso nei chilometri percorsi, né nei metri di dislivello, né nella fotografia scattata sulla cima.</p>
+        <p>È nelle persone che abbiamo incontrato lungo il cammino.</p>
+        <p>È in chi ci ha aspettato quando eravamo più lenti. In chi ci ha incoraggiato quando la salita si faceva sentire. In chi ha condiviso una risata, un sorso d'acqua, un pezzo di pane, una parola gentile.</p>
+        <p>Perché in montagna si scopre che il passo di ciascuno è diverso, ma la direzione può essere la stessa.</p>
+        <p>E quando si cammina insieme, la fatica pesa meno, le gioie diventano più grandi e anche una semplice salita può trasformarsi in un ricordo destinato a durare.</p>
+      </article>
+
+      <div id="messaggio-finale" class="final-message">
+        <h3>Il messaggio finale – La montagna dentro di noi</h3>
+        <p>Siamo partiti da Santa Maria La Chiusa, abbiamo attraversato il sentiero e siamo saliti verso Piscacca, la montagna che gli abitanti chiamano con il suo nome più antico, più familiare, più loro.</p>
+        <p>Abbiamo lasciato alle spalle la pianura, il rumore, la fretta. Abbiamo camminato, faticato, respirato.</p>
+        <p>E lassù, davanti alla croce, abbiamo scoperto che ogni cima raggiunta è anche un punto da cui ripartire.</p>
+        <p>La montagna ci insegna che la vita non è una corsa, ma un cammino. Che non sempre possiamo scegliere la pendenza, il vento o la strada, ma possiamo scegliere con chi camminare e con quale spirito affrontare la salita.</p>
+        <p>Ci insegna che la bellezza è spesso nascosta nei passi più semplici, che il silenzio sa parlare e che la fatica, quando è condivisa, diventa più leggera.</p>
+        <p>Oggi non abbiamo soltanto raggiunto una vetta.</p>
+        <p>Oggi abbiamo camminato insieme.</p>
+        <p>E forse, tornando a valle, porteremo con noi una piccola parte di quella montagna: nei nostri pensieri, nelle nostre amicizie, nel nostro modo di guardare il mondo.</p>
+        <p>Perché le montagne si scalano con i piedi, ma le esperienze più belle si raggiungono con il cuore.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Comunità ad Alta Quota · Sentiero n. 1 del Laceno — Piscacca</p>
+    </div>
+  </footer>
+</body>
+</html>
