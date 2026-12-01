@@ -64,6 +64,15 @@
       padding: 0;
     }
 
+    .header-content {
+      min-width: 0;
+    }
+
+    /* QR CODE NASCOSTO SU SMARTPHONE, VISIBILE SOLO SU PC */
+    .header-qr {
+      display: none;
+    }
+
     .eyebrow {
       display: inline-block;
       font-size: 0.8rem;
@@ -556,6 +565,41 @@
     }
 
     @media (min-width: 900px) {
+      .site-header .container {
+        max-width: 1280px;
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1.5rem;
+      }
+
+      .header-content {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      .header-qr {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex: 0 0 auto;
+        background: #ffffff;
+        color: var(--primary-dark);
+        padding: 0.55rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+      }
+
+      .header-qr img {
+        width: 104px;
+        height: 104px;
+        object-fit: contain;
+        border-radius: 6px;
+      }
+
       main.container {
         max-width: 1280px;
       }
@@ -646,15 +690,21 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <span class="eyebrow">Comunità ad Alta Quota</span>
-      <h1 class="site-title">Piscacca – Dove il cammino incontra il cielo</h1>
-      <p class="site-subtitle">Un cammino, una montagna, una croce. E tutto ciò che portiamo dentro quando decidiamo di salire.</p>
-      <nav class="quick-nav" aria-label="Navigazione rapida">
-        <a href="#mappa">Mappa e percorso</a>
-        <a href="#racconto">Il racconto</a>
-        <a href="#messaggio-finale">Messaggio finale</a>
-        <a href="#questionario" id="nav-questionario-link">Questionario</a>
-      </nav>
+      <div class="header-content">
+        <span class="eyebrow">Comunità ad Alta Quota</span>
+        <h1 class="site-title">Piscacca – Dove il cammino incontra il cielo</h1>
+        <p class="site-subtitle">Un cammino, una montagna, una croce. E tutto ciò che portiamo dentro quando decidiamo di salire.</p>
+        <nav class="quick-nav" aria-label="Navigazione rapida">
+          <a href="#mappa">Mappa e percorso</a>
+          <a href="#racconto">Il racconto</a>
+          <a href="#messaggio-finale">Messaggio finale</a>
+          <a href="#questionario" id="nav-questionario-link">Questionario</a>
+        </nav>
+      </div>
+
+      <aside class="header-qr" aria-label="QR code del sito">
+        <img src="QR code.png" alt="QR code per aprire il sito da smartphone">
+      </aside>
     </div>
   </header>
 
