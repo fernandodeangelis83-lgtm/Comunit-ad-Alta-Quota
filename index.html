@@ -653,6 +653,7 @@
         <a href="#mappa">Mappa e percorso</a>
         <a href="#racconto">Il racconto</a>
         <a href="#messaggio-finale">Messaggio finale</a>
+        <a href="#questionario" id="nav-questionario-link">Questionario</a>
       </nav>
     </div>
   </header>
@@ -1158,18 +1159,29 @@
   <script>
     (function () {
       var toggleBtn = document.getElementById('toggle-survey-btn');
+      var navSurveyLink = document.getElementById('nav-questionario-link');
       var panel = document.getElementById('survey-panel');
       var form = document.getElementById('piscacca-survey-form');
       var feedback = document.getElementById('survey-feedback');
 
       if (!toggleBtn || !panel || !form || !feedback) return;
 
+      function setSurveyOpen(open) {
+        toggleBtn.setAttribute('aria-expanded', String(open));
+        panel.hidden = !open;
+        toggleBtn.textContent = open ? 'Chiudi il questionario' : 'Apri il questionario';
+      }
+
       toggleBtn.addEventListener('click', function () {
         var isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
-        toggleBtn.setAttribute('aria-expanded', String(!isExpanded));
-        panel.hidden = isExpanded;
-        toggleBtn.textContent = isExpanded ? 'Apri il questionario' : 'Chiudi il questionario';
+        setSurveyOpen(!isExpanded);
       });
+
+      if (navSurveyLink) {
+        navSurveyLink.addEventListener('click', function () {
+          setSurveyOpen(true);
+        });
+      }
 
       function getCheckedRadioValue(name) {
         var checked = form.querySelector('input[name="' + name + '"]:checked');
