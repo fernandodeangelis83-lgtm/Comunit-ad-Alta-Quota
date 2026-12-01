@@ -313,11 +313,116 @@
       margin-bottom: 0.25rem;
     }
 
+    /* RIGA FINALE CON MESSAGGIO A SINISTRA E QUESTIONARIO A DESTRA */
+    .final-row {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      margin-top: 1.25rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border-light);
+    }
+
     .final-message {
       background: var(--bg-accent-soft);
       border-radius: 12px;
       padding: 1.15rem 1rem;
+    }
+
+    .survey-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 1.15rem 1rem;
+    }
+
+    .survey-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.65rem 1.1rem;
+      border-radius: 10px;
+      border: 0;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+
+    .survey-toggle-btn:hover,
+    .survey-toggle-btn:focus {
+      background: var(--primary-dark);
+    }
+
+    .survey-panel {
       margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .survey-field {
+      margin-bottom: 0.9rem;
+    }
+
+    .survey-field label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 0.35rem;
+    }
+
+    .survey-field select,
+    .survey-field input[type="text"],
+    .survey-field textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .survey-field textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .survey-submit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--primary);
+      background: var(--bg-card);
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .survey-submit-btn:hover,
+    .survey-submit-btn:focus {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .survey-feedback {
+      margin-top: 0.85rem;
+      padding: 0.75rem 0.85rem;
+      border-radius: 10px;
+      background: var(--bg-accent-soft);
+      color: var(--primary-dark);
+      font-size: 0.92rem;
     }
 
     /* FOOTER */
@@ -360,7 +465,9 @@
         height: 440px;
       }
 
-      .btn-outline {
+      .btn-outline,
+      .survey-toggle-btn,
+      .survey-submit-btn {
         width: auto;
       }
     }
@@ -424,6 +531,22 @@
 
       .chapter-media-row .chapter {
         flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      .final-row {
+        flex-direction: row;
+        align-items: start;
+        gap: 1.25rem;
+      }
+
+      .final-row .final-message {
+        flex: 1 1 58%;
+        min-width: 0;
+      }
+
+      .final-row .survey-box {
+        flex: 1 1 42%;
         min-width: 0;
       }
 
@@ -688,17 +811,66 @@
         </aside>
       </div>
 
-      <div id="messaggio-finale" class="final-message">
-        <h3>Il messaggio finale – La montagna dentro di noi</h3>
-        <p>Siamo partiti da Santa Maria La Chiusa, abbiamo attraversato il sentiero e siamo saliti verso Piscacca, la montagna che gli abitanti chiamano con il suo nome più antico, più familiare, più loro.</p>
-        <p>Abbiamo lasciato alle spalle la pianura, il rumore, la fretta. Abbiamo camminato, faticato, respirato.</p>
-        <p>E lassù, davanti alla croce, abbiamo scoperto che ogni cima raggiunta è anche un punto da cui ripartire.</p>
-        <p>La montagna ci insegna che la vita non è una corsa, ma un cammino. Che non sempre possiamo scegliere la pendenza, il vento o la strada, ma possiamo scegliere con chi camminare e con quale spirito affrontare la salita.</p>
-        <p>Ci insegna che la bellezza è spesso nascosta nei passi più semplici, che il silenzio sa parlare e che la fatica, quando è condivisa, diventa più leggera.</p>
-        <p>Oggi non abbiamo soltanto raggiunto una vetta.</p>
-        <p>Oggi abbiamo camminato insieme.</p>
-        <p>E forse, tornando a valle, porteremo con noi una piccola parte di quella montagna: nei nostri pensieri, nelle nostre amicizie, nel nostro modo di guardare il mondo.</p>
-        <p>Perché le montagne si scalano con i piedi, ma le esperienze più belle si raggiungono con il cuore.</p>
+      <!-- RIGA FINALE CON MESSAGGIO A SINISTRA E QUESTIONARIO A DESTRA -->
+      <div class="final-row">
+        <div id="messaggio-finale" class="final-message">
+          <h3>Il messaggio finale – La montagna dentro di noi</h3>
+          <p>Siamo partiti da Santa Maria La Chiusa, abbiamo attraversato il sentiero e siamo saliti verso Piscacca, la montagna che gli abitanti chiamano con il suo nome più antico, più familiare, più loro.</p>
+          <p>Abbiamo lasciato alle spalle la pianura, il rumore, la fretta. Abbiamo camminato, faticato, respirato.</p>
+          <p>E lassù, davanti alla croce, abbiamo scoperto che ogni cima raggiunta è anche un punto da cui ripartire.</p>
+          <p>La montagna ci insegna che la vita non è una corsa, ma un cammino. Che non sempre possiamo scegliere la pendenza, il vento o la strada, ma possiamo scegliere con chi camminare e con quale spirito affrontare la salita.</p>
+          <p>Ci insegna che la bellezza è spesso nascosta nei passi più semplici, che il silenzio sa parlare e che la fatica, quando è condivisa, diventa più leggera.</p>
+          <p>Oggi non abbiamo soltanto raggiunto una vetta.</p>
+          <p>Oggi abbiamo camminato insieme.</p>
+          <p>E forse, tornando a valle, porteremo con noi una piccola parte di quella montagna: nei nostri pensieri, nelle nostre amicizie, nel nostro modo di guardare il mondo.</p>
+          <p>Perché le montagne si scalano con i piedi, ma le esperienze più belle si raggiungono con il cuore.</p>
+        </div>
+
+        <aside id="questionario" class="survey-box" aria-labelledby="titolo-questionario">
+          <h3>Questionario della Comunità</h3>
+          <p>Ti va di lasciare una tua impressione sul cammino verso Piscacca? Apri il questionario e condividi la tua voce.</p>
+
+          <button
+            type="button"
+            id="toggle-survey-btn"
+            class="survey-toggle-btn"
+            aria-expanded="false"
+            aria-controls="survey-panel">
+            Apri il questionario
+          </button>
+
+          <div id="survey-panel" class="survey-panel" hidden>
+            <form id="piscacca-survey-form">
+              <div class="survey-field">
+                <label for="nome-camminatore">Il tuo nome o soprannome</label>
+                <input type="text" id="nome-camminatore" name="nome" placeholder="Es. Marco / Camminatore del Laceno">
+              </div>
+
+              <div class="survey-field">
+                <label for="momento-preferito">Quale momento del racconto ti ha colpito di più?</label>
+                <select id="momento-preferito" name="momento">
+                  <option value="">Seleziona un capitolo...</option>
+                  <option value="1 – Il richiamo della partenza">1 – Il richiamo della partenza</option>
+                  <option value="2 – La strada della fatica e della bellezza">2 – La strada della fatica e della bellezza</option>
+                  <option value="3 – La montagna che custodisce i suoi nomi">3 – La montagna che custodisce i suoi nomi</option>
+                  <option value="4 – Il silenzio che parla">4 – Il silenzio che parla</option>
+                  <option value="5 – La croce sulla vetta">5 – La croce sulla vetta</option>
+                  <option value="6 – La vetta non è la fine">6 – La vetta non è la fine</option>
+                  <option value="7 – Il significato del camminare insieme">7 – Il significato del camminare insieme</option>
+                </select>
+              </div>
+
+              <div class="survey-field">
+                <label for="parola-montagna">Una parola o un pensiero che ti lascia Piscacca</label>
+                <textarea id="parola-montagna" name="pensiero" placeholder="Scrivi qui cosa ti ha trasmesso questo cammino..."></textarea>
+              </div>
+
+              <button type="submit" class="survey-submit-btn">Invia risposta</button>
+            </form>
+
+            <div id="survey-feedback" class="survey-feedback" role="status" aria-live="polite" hidden></div>
+          </div>
+        </aside>
       </div>
     </section>
   </main>
@@ -708,5 +880,42 @@
       <p>Comunità ad Alta Quota · Sentiero n. 1 del Laceno — Piscacca</p>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById('toggle-survey-btn');
+      var panel = document.getElementById('survey-panel');
+      var form = document.getElementById('piscacca-survey-form');
+      var feedback = document.getElementById('survey-feedback');
+
+      if (!toggleBtn || !panel || !form || !feedback) return;
+
+      toggleBtn.addEventListener('click', function () {
+        var isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+        toggleBtn.setAttribute('aria-expanded', String(!isExpanded));
+        panel.hidden = isExpanded;
+        toggleBtn.textContent = isExpanded ? 'Apri il questionario' : 'Chiudi il questionario';
+      });
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var nome = document.getElementById('nome-camminatore').value.trim() || 'Camminatore';
+        var momento = document.getElementById('momento-preferito').value;
+        var pensiero = document.getElementById('parola-montagna').value.trim();
+
+        var messaggio = 'Grazie, ' + nome + '! La tua risposta è stata registrata per questa sessione.';
+        if (momento) {
+          messaggio += ' Capitolo scelto: ' + momento + '.';
+        }
+        if (pensiero) {
+          messaggio += ' Il tuo pensiero: "' + pensiero + '".';
+        }
+
+        feedback.textContent = messaggio;
+        feedback.hidden = false;
+        form.reset();
+      });
+    })();
+  </script>
 </body>
 </html>
