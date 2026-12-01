@@ -66,12 +66,12 @@
 
     .eyebrow {
       display: inline-block;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      background: rgba(255, 255, 255, 0.16);
-      padding: 0.3rem 0.65rem;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 0.35rem 0.7rem;
       border-radius: 999px;
       margin-bottom: 0.85rem;
     }
@@ -125,7 +125,7 @@
     .map-row {
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 1.1rem;
       margin-bottom: 1.35rem;
     }
 
@@ -133,19 +133,20 @@
       background: var(--bg-card);
       border: 1px solid var(--border-light);
       border-radius: var(--radius);
-      padding: 0.6rem;
+      padding: 0.75rem;
       box-shadow: 0 2px 10px rgba(20, 35, 25, 0.04);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      overflow: visible;
     }
 
-    /* Su smartphone mostriamo l'immagine intera senza tagliare la scritta */
     .side-photo img {
       width: auto;
       max-width: 100%;
       height: auto;
-      max-height: 360px;
+      max-height: 420px;
       object-fit: contain;
       border-radius: 10px;
       margin: 0 auto;
